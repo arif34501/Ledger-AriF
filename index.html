@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JoyAriF এর আয়-ব্যয়ের হিসাব</title>
+<meta name="theme-color" content="#020617">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="আয়-ব্যয়">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  html,body{margin:0;background:#020617}
+  body{max-width:560px;margin:0 auto;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+</style>
+<style>
+  .et-wrap, .et-wrap *{box-sizing:border-box}
+  .et-wrap{
+    font-family:"Hind Siliguri","Segoe UI",Arial,sans-serif;
+    color:#ffffff;max-width:100%;width:100%;margin:0 auto;padding:11px;line-height:1.35;
+    -webkit-font-smoothing:antialiased;
+  }
+  .et-wrap h1{
+    display:block;text-align:center;margin:0 0 10px;
+    font-size:18px;font-weight:800;line-height:1.35;
+    background:#0b1220;border:2px solid #3b82f6;
+    box-shadow:0 0 0 1px #1d4ed8,0 6px 16px rgba(0,0,0,.45);
+    padding:9px 12px;border-radius:12px;color:#ffffff;
+  }
+  .et-wrap .et-card{
+    background:linear-gradient(160deg,#111827,#0b1220);
+    border:1px solid #1e3a5f;border-radius:16px;padding:14px;margin-bottom:12px;
+    box-shadow:0 8px 20px rgba(0,0,0,.35);
+  }
+  .et-wrap button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .et-wrap label{display:block;font-size:13px;font-weight:700;color:#93c5fd;margin-bottom:5px}
+  .et-wrap input, .et-wrap select{
+    width:100%;font-family:inherit;font-size:16px;color:#ffffff;
+    background:#060b16;border:1px solid #1e3a5f;border-radius:12px;padding:10px 12px;
+  }
+  .et-wrap input:focus, .et-wrap select:focus{outline:2px solid #3b82f6;outline-offset:1px}
+  .et-wrap .et-row{margin-bottom:10px}
+  .et-wrap .et-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .et-wrap .et-types{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+  .et-wrap .et-type{
+    min-height:42px;border-radius:12px;border:2px solid #1e3a5f;
+    background:#060b16;color:#cbd5e1;font-size:15px;font-weight:700;
+  }
+  .et-wrap .et-type.et-in.et-on{border-color:#22c55e;color:#bbf7d0;background:#052e1a}
+  .et-wrap .et-type.et-out.et-on{border-color:#f43f5e;color:#fecdd3;background:#2a0a14}
+  .et-wrap .et-add{
+    width:100%;min-height:46px;border-radius:12px;border:2px solid #3b82f6;
+    background:#0b1220;color:#ffffff;font-size:16px;font-weight:700;margin-top:4px;
+    box-shadow:0 0 0 1px #1d4ed8;
+  }
+  .et-wrap .et-add:hover{background:#111b30}
+  .et-wrap .et-sum{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .et-wrap .et-box{
+    background:#060b16;border:1px solid #1e3a5f;border-radius:12px;padding:10px 6px;text-align:center;
+  }
+  .et-wrap .et-box small{display:block;color:#94a3b8;font-size:12px;font-weight:700}
+  .et-wrap .et-box strong{display:block;font-size:17px;margin-top:3px;word-break:break-all}
+  .et-wrap .et-inc{color:#4ade80}
+  .et-wrap .et-exp{color:#fb7185}
+  .et-wrap .et-bal{color:#60a5fa}
+  .et-wrap .et-bars{margin-top:14px}
+  .et-wrap .et-dd{display:flex;align-items:center;gap:6px;background:#060b16;border:1.5px solid #1e3a5f;color:#ffffff;font-size:15px;font-weight:700;padding:7px 12px;border-radius:10px}
+  .et-wrap .et-dd:active{background:#0b1220;border-color:#d4af37}
+  .et-wrap .et-dd .et-chev{width:18px;height:18px;stroke:#d4af37;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+  .et-wrap .et-dd.open .et-chev{transform:rotate(180deg)}
+  .et-wrap .et-bar{margin-bottom:9px}
+  .et-wrap .et-bar-top{display:flex;justify-content:space-between;font-size:13px;color:#cbd5e1;margin-bottom:3px}
+  .et-wrap .et-track{height:9px;border-radius:999px;background:#0b1220;border:1px solid #1e3a5f;overflow:hidden}
+  .et-wrap .et-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#3b82f6,#f43f5e)}
+  .et-wrap .et-item{
+    display:flex;align-items:center;gap:10px;padding:10px 12px;margin-bottom:8px;
+    background:#060b16;border:1px solid #1e3a5f;border-radius:12px;
+  }
+  .et-wrap .et-dot{width:10px;height:10px;border-radius:50%;flex:0 0 10px}
+  .et-wrap .et-body{flex:1;min-width:0}
+  .et-wrap .et-cat{font-size:15px;font-weight:700;color:#f1f5f9}
+  .et-wrap .et-meta{font-size:12px;color:#94a3b8;word-break:break-word}
+  .et-wrap .et-amt{font-size:15px;font-weight:800;white-space:nowrap}
+  .et-wrap .et-del{
+    width:30px;height:30px;border-radius:9px;border:1px solid #475569;background:#0b1220;
+    color:#fca5a5;font-size:16px;flex:0 0 auto;
+  }
+  .et-wrap .et-empty{text-align:center;color:#94a3b8;font-size:14px;padding:14px 0}
+  .et-wrap .et-foot{display:flex;justify-content:center;margin-top:6px}
+  .et-wrap .et-reset{
+    min-height:36px;padding:0 14px;border-radius:10px;border:1px solid #475569;
+    background:transparent;color:#fca5a5;font-size:13px;font-weight:700;
+  }
+  .et-wrap.et-locked .et-admin-only{display:none !important}
+  .et-wrap .et-msg{min-height:18px;font-size:13px;font-weight:700;color:#fca5a5;text-align:center;margin-top:8px}
+  .et-wrap .et-h{margin:0 0 12px;font-size:1.08rem;font-weight:700;color:#f3f6f4;line-height:1.4;display:flex;align-items:center;gap:8px}
+  .et-wrap .et-h::before{content:"";width:4px;height:18px;border-radius:2px;background:#d4af37;flex:0 0 4px}
+  .et-wrap .et-hrow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:0}
+  .et-wrap .et-hrow .et-h{margin:0}
+  .et-wrap .et-rn{flex:0 0 30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#0b1220;border:1px solid #1e3a5f;color:#d4af37;font-weight:700;font-size:14px}
+  .et-wrap .et-bar{display:flex;align-items:center;gap:10px}
+  .et-wrap .et-bar-main{flex:1;min-width:0}
+  .et-wrap .et-trash{flex:0 0 34px;width:34px;height:34px;display:grid;place-items:center;background:#1a0e0e;border:1.5px solid #6b2a2a;color:#ff7b7b;padding:0;border-radius:10px}
+  .et-wrap .et-trash svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+  .et-wrap .et-trash:active{background:#2a1212}
+  .et-wrap .et-note{font-size:13px;color:#94a3b8;margin:-4px 0 10px}
+  .et-wrap .et-bkbox{display:flex;align-items:center;gap:10px;background:#060b16;border:1.5px solid #1e3a5f;border-radius:12px;padding:10px}
+  .et-wrap .et-bkbox select{flex:1;min-width:0;width:auto}
+  .et-wrap .et-bk-total{flex:0 0 auto;font-size:17px;font-weight:800;white-space:nowrap;text-align:right}
+  .et-wrap .et-bkhead{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+  .et-wrap .et-bkhead .et-h{margin:0;font-size:.95rem;flex:0 0 auto}
+  .et-wrap .et-bkhead select.et-flt{width:auto;flex:0 1 auto;min-width:0;font-size:14px;font-weight:700;padding:6px 8px;border-radius:10px;border:1.5px solid #1e3a5f;color:#fff}
+  .et-wrap .et-bkhead .et-bk-total{margin-left:auto;font-size:16px;font-weight:800;white-space:nowrap}
+  .et-wrap .et-biglist{background:#060b16;border:1px solid #1e3a5f;border-radius:14px;padding:8px;max-height:360px;overflow-y:auto}
+  .et-wrap .et-biglist:empty{display:none}
+  .et-wrap .et-biglist .et-item{margin-bottom:6px}
+  .et-wrap .et-biglist .et-item:last-child{margin-bottom:0}
+  .et-wrap .et-tg{cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+  .et-wrap .et-fb[hidden]{display:none}
+  .et-wrap .et-card > .et-tg{margin-bottom:0}
+  .et-wrap .et-card > .et-tg.open{margin-bottom:12px}
+  .et-wrap .et-bkhead{margin-bottom:0}
+  .et-wrap .et-bkhead.open{margin-bottom:10px}
+  .et-wrap .et-bk-total small{font-size:11px;font-weight:700;color:#d4af37;margin-right:4px;letter-spacing:.2px}
+  .et-wrap .et-bk-total b{font-weight:800}
+  .et-wrap .et-h.et-big{font-size:19px;font-weight:900;line-height:1.2;flex:1 1 100%}
+  .et-wrap .et-h.et-big::before{height:1em;width:5px}
+  .et-wrap .et-bkhead{row-gap:8px}
+  .et-wrap .et-bkhead select.et-flt{background:#000;color:#facc15;border:1px solid #3b82f6;font-weight:800;text-align:center;text-align-last:center;padding:7px 10px}
+  .et-wrap .et-bkhead select.et-flt option{background:#000;color:#facc15}
+  .et-wrap .et-bk-total{background:#000;border:1px solid #3b82f6;border-radius:10px;padding:6px 10px}
+  .et-wrap .et-utype{min-height:42px;border-radius:12px;border:2px solid #1e3a5f;background:#060b16;color:#cbd5e1;font-size:15px;font-weight:700}
+  .et-wrap .et-utype.on-dep.et-on{border-color:#22c55e;color:#bbf7d0;background:#052e1a}
+  .et-wrap .et-utype.on-wd.et-on{border-color:#f43f5e;color:#fecdd3;background:#2a0a14}
+  .et-wrap .et-h.et-tx{font-size:19px;font-weight:900;line-height:1.2}
+  .et-wrap .et-h.et-tx::before{height:1em;width:5px}
+  .et-wrap .et-h.et-mini{font-size:12px;font-weight:900;line-height:1.2;margin-bottom:0}
+  .et-wrap .et-h.et-mini::before{height:1.1em;width:3px}
+  .et-wrap .et-card > .et-h.et-mini.open{margin-bottom:12px}
+  .et-wrap .et-bkhead .et-h.et-mini{flex:0 0 auto}
+  .et-wrap .et-txid-h{cursor:pointer;user-select:none;-webkit-user-select:none}
+  .et-wrap .et-txid .et-bk-total{font-size:11px;padding:3px 8px}
+  .et-wrap .et-txid .et-bk-total small{font-size:9px}
+  .et-wrap .et-biglist.et-small{max-height:300px}
+  .et-wrap .et-biglist.et-small .et-item{padding:6px 8px;gap:8px;margin-bottom:5px}
+  .et-wrap .et-biglist.et-small .et-cat{font-size:11px}
+  .et-wrap .et-biglist.et-small .et-meta{font-size:10px}
+  .et-wrap .et-biglist.et-small .et-amt{font-size:11px}
+  .et-wrap .et-biglist.et-small .et-rn{flex:0 0 22px;height:22px;font-size:11px}
+  .et-wrap textarea{width:100%;font-family:inherit;font-size:16px;line-height:1.4;color:#ffffff;background:#060b16;border:1px solid #1e3a5f;border-radius:12px;padding:9px 12px;height:70px;min-height:70px;resize:none;display:block}
+  .et-wrap textarea:focus{outline:2px solid #3b82f6;outline-offset:1px}
+  .et-wrap input:disabled{opacity:.7;cursor:not-allowed}
+  .et-wrap .et-biglist.et-small .et-meta{white-space:pre-line}
+  .et-wrap .et-h.et-crypto{font-size:15.4px}
+  .et-wrap .et-h.et-sub{font-size:14.4px}
+  .et-wrap .et-h.et-last{font-size:12px}
+  .et-wrap .et-txid .et-bk-total{font-size:16.5px;padding:4.5px 12px}
+  .et-wrap .et-txid .et-bk-total small{font-size:13.5px}
+  .et-wrap .et-modal{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;background:rgba(2,6,23,.78);padding:16px}
+  .et-wrap .et-modal[hidden]{display:none}
+  .et-wrap .et-mbox{width:100%;max-width:340px;background:#0b1220;border:2px solid #3b82f6;border-radius:16px;padding:18px;box-shadow:0 12px 32px rgba(0,0,0,.6)}
+  .et-wrap .et-mtext{margin:0 0 16px;font-size:16px;font-weight:700;color:#ffffff;text-align:center}
+  .et-wrap .et-mbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .et-wrap .et-mbtn{min-height:44px;border-radius:12px;border:1.5px solid #3b82f6;background:#060b16;color:#ffffff;font-size:15px;font-weight:700}
+  .et-wrap .et-mbtn.et-mdanger{border-color:#f43f5e;background:#2a0a14;color:#fecdd3}
+  @media (max-width:360px){
+    .et-wrap .et-sum{grid-template-columns:1fr}
+    .et-wrap .et-two{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="et-wrap et-locked" id="et-root">
+  <h1>JoyAriF এর আয়-ব্যয়ের হিসাব</h1>
+  <div class="et-card">
+    <div class="et-types">
+      <button type="button" class="et-type et-in et-on" data-type="in">&#2438;&#2479;&#2492;</button>
+      <button type="button" class="et-type et-out" data-type="out">&#2476;&#2509;&#2479;&#2479;&#2492;</button>
+    </div>
+    <div class="et-two et-row">
+      <div>
+        <label for="et-amount">Amount (&#2547;)</label>
+        <input type="number" id="et-amount" min="0" step="any" inputmode="decimal" placeholder="0" />
+      </div>
+      <div>
+        <label for="et-date">Date</label>
+        <input type="date" id="et-date" />
+      </div>
+    </div>
+    <div class="et-row">
+      <label for="et-cat">Category</label>
+      <select id="et-cat"></select>
+    </div>
+    <div class="et-row">
+      <label for="et-note">Description (Optional)</label>
+      <textarea id="et-note" maxlength="120" placeholder="Details..."></textarea>
+    </div>
+    <button type="button" class="et-add" id="et-add">&#2479;&#2507;&#2455; &#2453;&#2480;&#2497;&#2472;</button>
+    <p class="et-msg" id="et-msg"></p>
+  </div>
+  <div class="et-foot" style="margin-bottom:12px">
+    <button type="button" class="et-reset" id="et-admin-btn" style="color:#93c5fd;border-color:#3b82f6">Md. Ariful Islam</button>
+  </div>
+  <div class="et-card et-admin-only">
+    <div class="et-bkhead">
+      <h2 class="et-h et-big">Date</h2>
+      <strong class="et-bk-total et-bal" id="et-date-total">&#2547;0</strong>
+    </div>
+    <div class="et-two et-row">
+      <div>
+        <label for="et-from">Start Date</label>
+        <input type="date" id="et-from" />
+      </div>
+      <div>
+        <label for="et-to">Last Date</label>
+        <input type="date" id="et-to" />
+      </div>
+    </div>
+    <div class="et-sum">
+      <div class="et-box"><small>&#2478;&#2507;&#2463; &#2438;&#2479;&#2492;</small><strong class="et-inc" id="et-sum-in">&#2547;0</strong></div>
+      <div class="et-box"><small>&#2478;&#2507;&#2463; &#2476;&#2509;&#2479;&#2479;&#2492;</small><strong class="et-exp" id="et-sum-out">&#2547;0</strong></div>
+      <div class="et-box"><small>&#2437;&#2476;&#2486;&#2495;&#2487;&#2509;&#2463; &#2463;&#2494;&#2453;&#2494;</small><strong class="et-bal" id="et-sum-bal">&#2547;0</strong></div>
+    </div>
+  </div>
+  <div class="et-card et-admin-only">
+    <div class="et-bkhead">
+      <h2 class="et-h et-big">Income Breakdown</h2>
+      <select id="et-in-sel" class="et-flt" aria-label="আয় filter"></select>
+      <strong class="et-bk-total et-inc" id="et-in-total">&#2547;0</strong>
+    </div>
+    <div class="et-biglist" id="et-in-list"></div>
+    <p class="et-empty" id="et-in-empty">কোনো তথ্য নেই।</p>
+  </div>
+  <div class="et-card et-admin-only">
+    <div class="et-bkhead">
+      <h2 class="et-h et-big">Expense Breakdown</h2>
+      <select id="et-out-sel" class="et-flt" aria-label="ব্যয় filter"></select>
+      <strong class="et-bk-total et-exp" id="et-out-total">&#2547;0</strong>
+    </div>
+    <div class="et-biglist" id="et-out-list"></div>
+    <p class="et-empty" id="et-out-empty">কোনো তথ্য নেই।</p>
+  </div>
+  <div class="et-card et-admin-only">
+    <div class="et-bkhead">
+      <h2 class="et-h et-tx">Transaction</h2>
+      <strong class="et-bk-total et-bal" id="et-tx-total">&#2547;0</strong>
+    </div>
+    <div id="et-list"></div>
+    <p class="et-empty" id="et-list-empty">এই সময়ে কোনো লেনদেন নেই।</p>
+  </div>
+  <div class="et-card et-fold" id="et-usd-card">
+    <h2 class="et-h et-mini et-crypto">Crypto Currency</h2>
+    <div class="et-types">
+      <button type="button" class="et-utype on-dep et-on" data-utype="dep">Deposit</button>
+      <button type="button" class="et-utype on-wd" data-utype="wd">Withdraw</button>
+    </div>
+    <div class="et-two et-row">
+      <div>
+        <label for="et-usd-amount">Amount ($)</label>
+        <input type="number" id="et-usd-amount" min="0" step="any" inputmode="decimal" placeholder="0" />
+      </div>
+      <div>
+        <label for="et-usd-date">Date</label>
+        <input type="date" id="et-usd-date" />
+      </div>
+    </div>
+    <div class="et-row">
+      <label for="et-usd-note">Description (Optional)</label>
+      <textarea id="et-usd-note" maxlength="200" placeholder="Details..."></textarea>
+    </div>
+    <button type="button" class="et-add" id="et-usd-add">Add</button>
+    <p class="et-msg" id="et-usd-msg"></p>
+    <div class="et-sum et-admin-only" style="margin-top:12px">
+      <div class="et-box"><small>Total Deposit</small><strong class="et-exp" id="et-usd-dep">&#36;0</strong></div>
+      <div class="et-box"><small>Total Withdraw</small><strong class="et-inc" id="et-usd-wd">&#36;0</strong></div>
+      <div class="et-box"><small id="et-usd-res-l">Profit / Loss</small><strong class="et-bal" id="et-usd-res">&#36;0</strong></div>
+    </div>
+    <div class="et-txid et-admin-only" style="margin-top:14px">
+      <div class="et-bkhead">
+        <h2 class="et-h et-mini et-sub et-txid-h" id="et-txid-h">TXID</h2>
+        <strong class="et-bk-total et-bal" id="et-txid-total">&#36;0</strong>
+      </div>
+      <div class="et-fb" id="et-txid-body">
+        <div class="et-biglist et-small" id="et-txid-list"></div>
+        <p class="et-empty" id="et-txid-empty">No entries.</p>
+      </div>
+    </div>
+  </div>
+  <div class="et-card et-admin-only">
+    <h2 class="et-h et-mini et-last">সর্বশেষ</h2>
+    <p class="et-note">শুধু গত ১২ ঘণ্টায় যোগ করা লেনদেন এখানে থাকে। ভুল হলে মুছে ফেলুন।</p>
+    <div id="et-recent"></div>
+    <p class="et-empty" id="et-recent-empty">গত ১২ ঘণ্টায় কোনো লেনদেন নেই।</p>
+  </div>
+  <div class="et-modal" id="et-modal" hidden>
+    <div class="et-mbox" role="dialog" aria-modal="true">
+      <p class="et-mtext" id="et-mtext"></p>
+      <div class="et-mbtns">
+        <button type="button" class="et-mbtn" id="et-mno"></button>
+        <button type="button" class="et-mbtn et-mdanger" id="et-myes"></button>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var KEY = "et-entries-v1";
+  var CATS = {
+    in:  ["বেতন", "ব্যবসা", "অনলাইন", "উপহার", "অন্যান্য"],
+    out: ["খাবার", "বাড়িভাড়া", "বিদ্যুৎ", "মোবাইল ও ইন্টারনেট", "স্বাস্থ্য", "কল্যাণমূলক খাত", "যাতায়াত", "শিক্ষা", "কেনাকাটা", "পরিবার", "ব্যক্তিগত", "ব্যবসা", "চাকরি", "সঞ্চয়", "অন্যান্য"]
+  };
+  var COLORS = ["#3b82f6","#f43f5e","#22c55e","#f59e0b","#a855f7","#06b6d4","#ec4899","#84cc16","#f97316","#64748b","#14b8a6","#eab308","#ef4444","#8b5cf6","#0ea5e9","#fb923c"];
+  var entries = [];
+  var START = "";   /* হিসাব শুরুর তারিখ : এর আগের তারিখ দেওয়া যাবে না */
+  var START_KEY = "et-start-v1";
+  var type = "in";
+  var ADMIN_CODE = "260304"; /* \u09aa\u09be\u09b8\u0995\u09cb\u09a1 \u09ac\u09a6\u09b2\u09be\u09a4\u09c7 \u098f\u0987 \u09b2\u09be\u0987\u09a8\u099f\u09bf \u09ac\u09a6\u09b2\u09be\u09a8 */
+  var ADMIN_KEY = "et-admin-on";
+  function isAdmin(){
+    try{ return localStorage.getItem(ADMIN_KEY) === "1"; }catch(e){ return false; }
+  }
+  function setAdmin(on){
+    try{ localStorage.setItem(ADMIN_KEY, on ? "1" : "0"); }catch(e){}
+  }
+  function applyLock(){
+    var admin = isAdmin();
+    $("et-root").classList.toggle("et-locked", !admin);
+  }
+  function load(){
+    try{
+      var d = JSON.parse(localStorage.getItem(KEY) || "[]");
+      return Array.isArray(d) ? d : [];
+    }catch(e){ return []; }
+  }
+  function save(){
+    try{ localStorage.setItem(KEY, JSON.stringify(entries)); }catch(e){}
+  }
+  function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+  function money(n){
+    return "\u09f3" + Number(n).toLocaleString("en-US", { maximumFractionDigits: 2 });
+  }
+  function setAmt(el, text){
+    el.textContent = "";
+    var sm = document.createElement("small"); sm.textContent = "Amount";
+    var b = document.createElement("b"); b.textContent = "(" + text + ")";
+    el.appendChild(sm); el.appendChild(b);
+  }
+  function todayStr(){
+    var d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+  function fillCats(){
+    var sel = $("et-cat");
+    sel.innerHTML = "";
+    CATS[type].forEach(function(c){
+      var o = document.createElement("option");
+      o.value = c; o.textContent = c;
+      sel.appendChild(o);
+    });
+  }
+  function setType(t){
+    type = t;
+    document.querySelectorAll(".et-type").forEach(function(b){
+      b.classList.toggle("et-on", b.getAttribute("data-type") === t);
+    });
+    fillCats();
+  }
+  function initStart(){
+    var v = null;
+    try{ v = localStorage.getItem(START_KEY); }catch(e){}
+    var earliest = null;
+    entries.forEach(function(e){ if(e.date && (!earliest || e.date < earliest)) earliest = e.date; });
+    var st = v || earliest || todayStr();
+    if(earliest && earliest < st) st = earliest;
+    try{ localStorage.setItem(START_KEY, st); }catch(e){}
+    return st;
+  }
+  function clampDate(id){
+    var el = $(id);
+    if(el.value && el.value < START) el.value = START;
+  }
+  function msg(text){ $("et-msg").textContent = text; }
+  var TRASH = '<svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>';
+  var HALF_DAY = 12 * 60 * 60 * 1000;
+  function rangeEntries(){
+    var a = $("et-from").value, b = $("et-to").value;
+    if(a && b && a > b){ var t = a; a = b; b = t; }
+    return entries.filter(function(e){
+        return (!a || e.date >= a) && (!b || e.date <= b);
+      })
+      .sort(function(x, y){
+        if(x.date !== y.date) return x.date < y.date ? 1 : -1;
+        return y.created - x.created;
+      });
+  }
+  function colorFor(cat, t){
+    var list = CATS[t || "out"];
+    var idx = list.indexOf(cat);
+    return COLORS[(idx < 0 ? list.length : idx) % COLORS.length];
+  }
+  function timeStr(t){
+    var d = new Date(t), h = d.getHours(), m = String(d.getMinutes()).padStart(2, "0");
+    var ap = h >= 12 ? "PM" : "AM";
+    h = h % 12 || 12;
+    return h + ":" + m + " " + ap;
+  }
+  var BK = {
+    "in":  { sel: "et-in-sel",  tot: "et-in-total"  },
+    "out": { sel: "et-out-sel", tot: "et-out-total" }
+  };
+  function bnNum(n){
+    return String(n).replace(/[0-9]/g, function(d){ return "\u09e6\u09e7\u09e8\u09e9\u09ea\u09eb\u09ec\u09ed\u09ee\u09ef".charAt(+d); });
+  }
+  function buildBreakdownSelects(){
+    ["in", "out"].forEach(function(t){
+      var sel = $(BK[t].sel);
+      sel.innerHTML = "";
+      var all = document.createElement("option");
+      all.value = ""; all.textContent = t === "in" ? "\u0986\u09af\u09bc" : "\u09ac\u09cd\u09af\u09af\u09bc";
+      sel.appendChild(all);
+      CATS[t].forEach(function(c, i){
+        var o = document.createElement("option");
+        o.value = c;
+        o.textContent = bnNum(i + 1) + ". " + c;
+        sel.appendChild(o);
+      });
+    });
+  }
+  function renderBreakdown(t, list){
+    var cat = $(BK[t].sel).value;
+    var items = list.filter(function(e){ return e.type === t && (!cat || e.cat === cat); });
+    var total = 0;
+    var box = $("et-" + t + "-list");
+    box.innerHTML = "";
+    items.forEach(function(e, i){
+      total += e.amount;
+      var item = document.createElement("div"); item.className = "et-item";
+      var rn = document.createElement("span"); rn.className = "et-rn"; rn.textContent = bnNum(i + 1);
+      var body = document.createElement("div"); body.className = "et-body";
+      var c = document.createElement("div"); c.className = "et-cat"; c.textContent = e.cat;
+      var meta = document.createElement("div"); meta.className = "et-meta";
+      meta.textContent = e.date + (e.note ? " \u2022 " + e.note : "");
+      body.appendChild(c); body.appendChild(meta);
+      var amt = document.createElement("span");
+      amt.className = "et-amt " + (t === "in" ? "et-inc" : "et-exp");
+      amt.textContent = money(e.amount);
+      item.appendChild(rn); item.appendChild(body); item.appendChild(amt);
+      box.appendChild(item);
+    });
+    setAmt($(BK[t].tot), money(total));
+    $("et-" + t + "-empty").style.display = items.length ? "none" : "block";
+  }
+  function renderRecent(){
+    var now = Date.now();
+    var items = [];
+    entries.forEach(function(e){ if(e.created && now - e.created < HALF_DAY) items.push({ src: "main", e: e }); });
+    usd.forEach(function(e){ if(e.created && now - e.created < HALF_DAY) items.push({ src: "usd", e: e }); });
+    items.sort(function(a, b){ return b.e.created - a.e.created; });
+    var box = $("et-recent");
+    box.innerHTML = "";
+    items.forEach(function(it, i){
+      var e = it.e, isUsd = it.src === "usd";
+      var item = document.createElement("div");
+      item.className = "et-item";
+      var rn = document.createElement("span"); rn.className = "et-rn"; rn.textContent = String(i + 1);
+      var body = document.createElement("div"); body.className = "et-body";
+      var cat = document.createElement("div"); cat.className = "et-cat";
+      cat.textContent = isUsd ? "Crypto Currency • " + (e.type === "dep" ? "Deposit" : "Withdraw") : e.cat;
+      var meta = document.createElement("div"); meta.className = "et-meta";
+      meta.textContent = e.date + " • " + timeStr(e.created) + (e.note ? " • " + e.note : "");
+      body.appendChild(cat); body.appendChild(meta);
+      var amt = document.createElement("span");
+      if(isUsd){
+        amt.className = "et-amt " + (e.type === "dep" ? "et-exp" : "et-inc");
+        amt.textContent = (e.type === "dep" ? "−" : "+") + usdFmt(e.amount);
+      } else {
+        amt.className = "et-amt " + (e.type === "in" ? "et-inc" : "et-exp");
+        amt.textContent = (e.type === "in" ? "+" : "−") + money(e.amount);
+      }
+      var del = document.createElement("button");
+      del.type = "button"; del.className = "et-trash"; del.innerHTML = TRASH;
+      del.title = isUsd ? "Delete" : "মুছুন";
+      del.setAttribute("aria-label", isUsd ? "Delete" : "মুছুন");
+      del.setAttribute("data-id", e.id);
+      del.setAttribute("data-src", it.src);
+      item.appendChild(rn); item.appendChild(body); item.appendChild(amt); item.appendChild(del);
+      box.appendChild(item);
+    });
+    $("et-recent-empty").style.display = items.length ? "none" : "block";
+  }
+  function render(){
+    var list = rangeEntries();
+    var totalIn = 0, totalOut = 0;
+    var byIn = {}, byOut = {};
+    list.forEach(function(e){
+      if(e.type === "in"){
+        totalIn += e.amount;
+        byIn[e.cat] = (byIn[e.cat] || 0) + e.amount;
+      } else {
+        totalOut += e.amount;
+        byOut[e.cat] = (byOut[e.cat] || 0) + e.amount;
+      }
+    });
+    $("et-sum-in").textContent = money(totalIn);
+    $("et-sum-out").textContent = money(totalOut);
+    $("et-sum-bal").textContent = money(totalIn - totalOut);
+    $("et-sum-bal").style.color = (totalIn - totalOut) < 0 ? "#fb7185" : "#60a5fa";
+    var dt = $("et-date-total");
+    setAmt(dt, money(totalIn - totalOut));
+    dt.style.color = (totalIn - totalOut) < 0 ? "#fb7185" : "#60a5fa";
+    var tx = $("et-tx-total");
+    setAmt(tx, money(totalIn - totalOut));
+    tx.style.color = (totalIn - totalOut) < 0 ? "#fb7185" : "#60a5fa";
+    renderBreakdown("in", list);
+    renderBreakdown("out", list);
+    renderRecent();
+    renderUsd();
+    /* transactions (দেখার জন্য, এখানে মোছার সুবিধা নেই) */
+    var box = $("et-list");
+    box.innerHTML = "";
+    list.forEach(function(e){
+      var item = document.createElement("div");
+      item.className = "et-item";
+      var dot = document.createElement("span");
+      dot.className = "et-dot";
+      dot.style.background = e.type === "in" ? "#22c55e" : colorFor(e.cat, "out");
+      var body = document.createElement("div");
+      body.className = "et-body";
+      var cat = document.createElement("div"); cat.className = "et-cat"; cat.textContent = e.cat;
+      var meta = document.createElement("div"); meta.className = "et-meta";
+      meta.textContent = e.date + (e.note ? " \u2022 " + e.note : "");
+      body.appendChild(cat); body.appendChild(meta);
+      var amt = document.createElement("span");
+      amt.className = "et-amt " + (e.type === "in" ? "et-inc" : "et-exp");
+      amt.textContent = (e.type === "in" ? "+" : "\u2212") + money(e.amount);
+      item.appendChild(dot); item.appendChild(body); item.appendChild(amt);
+      box.appendChild(item);
+    });
+    $("et-list-empty").style.display = list.length ? "none" : "block";
+  }
+  /* ---------- actions ---------- */
+  function addEntry(){
+    var amount = parseFloat($("et-amount").value);
+    if(isNaN(amount) || amount <= 0){ msg("\u09b8\u09a0\u09bf\u0995 \u09aa\u09b0\u09bf\u09ae\u09be\u09a3 \u09b2\u09bf\u0996\u09c1\u09a8\u0964"); $("et-amount").focus(); return; }
+    var date = $("et-date").value || todayStr();
+    if(date < START){ msg("হিসাব শুরুর তারিখ (" + START + ") এর আগের তারিখ দেওয়া যাবে না।"); return; }
+    entries.push({
+      id: uid(), type: type, amount: Math.round(amount * 100) / 100,
+      cat: $("et-cat").value, note: $("et-note").value.trim(),
+      date: date, created: Date.now()
+    });
+    save();
+    $("et-amount").value = "";
+    $("et-note").value = "";
+    msg("\u09af\u09cb\u0997 \u09b9\u09af\u09bc\u09c7\u099b\u09c7\u0964");
+    /* নতুন যোগ করা তারিখ যেন Start/Last Date এর মধ্যে থাকে */
+    if($("et-from").value && date < $("et-from").value) $("et-from").value = date;
+    if($("et-to").value && date > $("et-to").value) $("et-to").value = date;
+    render();
+  }
+  $("et-add").addEventListener("click", addEntry);
+  $("et-admin-btn").addEventListener("click", function(){
+    if(isAdmin()){
+      setAdmin(false);
+    } else {
+      var code = prompt("\u0985\u09cd\u09af\u09be\u09a1\u09ae\u09bf\u09a8 \u09aa\u09be\u09b8\u0995\u09cb\u09a1 \u09b2\u09bf\u0996\u09c1\u09a8:");
+      if(code === null) return;
+      if(code !== ADMIN_CODE){ alert("\u09ad\u09c1\u09b2 \u09aa\u09be\u09b8\u0995\u09cb\u09a1\u0964"); return; }
+      setAdmin(true);
+    }
+    applyLock();
+    render();
+  });
+  document.querySelectorAll(".et-type").forEach(function(b){
+    b.addEventListener("click", function(){ setType(b.getAttribute("data-type")); });
+  });
+  $("et-from").addEventListener("change", function(){ clampDate("et-from"); render(); });
+  $("et-to").addEventListener("change", function(){ clampDate("et-to"); render(); });
+  $("et-date").addEventListener("change", function(){ clampDate("et-date"); });
+  $("et-in-sel").addEventListener("change", render);
+  $("et-out-sel").addEventListener("change", render);
+  function askDelete(text, yesLabel, noLabel, onYes){
+    $("et-mtext").textContent = text;
+    $("et-myes").textContent = yesLabel;
+    $("et-mno").textContent = noLabel;
+    $("et-modal").hidden = false;
+    function close(){
+      $("et-modal").hidden = true;
+      $("et-myes").onclick = null;
+      $("et-mno").onclick = null;
+    }
+    $("et-mno").onclick = close;
+    $("et-myes").onclick = function(){ close(); onYes(); };
+  }
+  $("et-recent").addEventListener("click", function(e){
+    var btn = e.target.closest ? e.target.closest("button.et-trash") : null;
+    if(!btn) return;
+    var id = btn.getAttribute("data-id");
+    var isUsd = btn.getAttribute("data-src") === "usd";
+    askDelete(
+      isUsd ? "Delete this entry?" : "এই লেনদেনটি মুছবেন?",
+      isUsd ? "Delete" : "মুছুন",
+      isUsd ? "Cancel" : "না",
+      function(){
+        if(isUsd){ usd = usd.filter(function(x){ return x.id !== id; }); saveUsd(); }
+        else { entries = entries.filter(function(x){ return x.id !== id; }); save(); }
+        renderUsd();
+        render();
+      }
+    );
+  });
+  /* ---------- Crypto Currency ---------- */
+  var USD_KEY = "et-usd-v1";
+  var usd = [];
+  var utype = "dep";
+  function loadUsd(){
+    try{ var d = JSON.parse(localStorage.getItem(USD_KEY) || "[]"); return Array.isArray(d) ? d : []; }catch(e){ return []; }
+  }
+  function saveUsd(){ try{ localStorage.setItem(USD_KEY, JSON.stringify(usd)); }catch(e){} }
+  function usdFmt(n){ return "$" + Number(n).toLocaleString("en-US", { maximumFractionDigits: 2 }); }
+  function renderUsd(){
+    var dep = 0, wd = 0;
+    usd.forEach(function(e){ if(e.type === "dep") dep += e.amount; else wd += e.amount; });
+    var net = Math.round((wd - dep) * 100) / 100;
+    var col = net > 0 ? "#4ade80" : (net < 0 ? "#fb7185" : "#60a5fa");
+    $("et-usd-dep").textContent = usdFmt(dep);
+    $("et-usd-wd").textContent = usdFmt(wd);
+    var res = $("et-usd-res");
+    $("et-usd-res-l").textContent = net > 0 ? "Profit" : (net < 0 ? "Loss" : "Profit / Loss");
+    res.textContent = usdFmt(Math.abs(net));
+    res.style.color = col;
+    var tt = $("et-txid-total");
+    setAmt(tt, (net > 0 ? "+" : (net < 0 ? "−" : "")) + usdFmt(Math.abs(net)));
+    tt.style.color = col;
+    var box = $("et-txid-list");
+    box.innerHTML = "";
+    var items = usd.slice().sort(function(a, b){
+      if(a.date !== b.date) return a.date < b.date ? -1 : 1;
+      return a.created - b.created;
+    });
+    items.forEach(function(e, i){
+      var item = document.createElement("div"); item.className = "et-item";
+      var rn = document.createElement("span"); rn.className = "et-rn"; rn.textContent = String(i + 1);
+      var body = document.createElement("div"); body.className = "et-body";
+      var c = document.createElement("div"); c.className = "et-cat"; c.textContent = e.type === "dep" ? "Deposit" : "Withdraw";
+      var meta = document.createElement("div"); meta.className = "et-meta";
+      meta.textContent = e.date + (e.note ? " • " + e.note : "");
+      body.appendChild(c); body.appendChild(meta);
+      var amt = document.createElement("span");
+      amt.className = "et-amt " + (e.type === "dep" ? "et-exp" : "et-inc");
+      amt.textContent = (e.type === "dep" ? "−" : "+") + usdFmt(e.amount);
+      item.appendChild(rn); item.appendChild(body); item.appendChild(amt);
+      box.appendChild(item);
+    });
+    $("et-txid-empty").style.display = items.length ? "none" : "block";
+
+  }
+  function addUsd(){
+    var amount = parseFloat($("et-usd-amount").value);
+    var m = $("et-usd-msg");
+    if(isNaN(amount) || amount <= 0){ m.textContent = "Enter a valid amount."; $("et-usd-amount").focus(); return; }
+    usd.push({ id: uid(), type: utype, amount: Math.round(amount * 100) / 100, date: $("et-usd-date").value || todayStr(), note: $("et-usd-note").value.trim(), created: Date.now() });
+    saveUsd();
+    $("et-usd-amount").value = "";
+    $("et-usd-note").value = "";
+    m.textContent = "Added.";
+    renderUsd();
+    renderRecent();
+    if(isAdmin()){ setTx(true); }
+  }
+  document.querySelectorAll(".et-utype").forEach(function(b){
+    b.addEventListener("click", function(){
+      utype = b.getAttribute("data-utype");
+      document.querySelectorAll(".et-utype").forEach(function(x){ x.classList.toggle("et-on", x === b); });
+    });
+  });
+  $("et-usd-add").addEventListener("click", addUsd);
+  function setTx(open){
+    $("et-txid-body").hidden = !open;
+    $("et-txid-h").parentNode.classList.toggle("open", open);
+  }
+  $("et-txid-h").addEventListener("click", function(){ setTx($("et-txid-body").hidden); });
+  setTx(false);
+  /* ---------- fold / unfold ---------- */
+  function setFold(card, open){
+    var h = card.querySelector(".et-tg");
+    var bd = card.querySelector(".et-fb");
+    var head = card.querySelector(":scope > .et-bkhead");
+    if(!h || !bd) return;
+    h.classList.toggle("open", open);
+    if(head) head.classList.toggle("open", open);
+    bd.hidden = !open;
+  }
+  function initFolds(){
+    document.querySelectorAll(".et-card.et-admin-only, .et-card.et-fold").forEach(function(card){
+      var h = card.querySelector(".et-h");
+      var head = h.parentNode === card ? h : h.parentNode;
+      var bd = document.createElement("div");
+      bd.className = "et-fb";
+      while(head.nextSibling){ bd.appendChild(head.nextSibling); }
+      card.appendChild(bd);
+      h.classList.add("et-tg");
+      h.addEventListener("click", function(){ setFold(card, bd.hidden); });
+      setFold(card, false);
+    });
+  }
+  ["et-in-sel", "et-out-sel"].forEach(function(id){
+    $(id).addEventListener("change", function(){ setFold($(id).closest(".et-card"), true); });
+  });
+  /* ---------- start ---------- */
+  entries = load();
+  usd = loadUsd();
+  $("et-usd-date").value = todayStr();
+  START = initStart();
+  var monthFirst = todayStr().slice(0, 8) + "01";
+  $("et-date").value = todayStr();
+  $("et-from").value = START;
+  $("et-from").disabled = true;
+  $("et-to").value = todayStr();
+  ["et-date", "et-from", "et-to"].forEach(function(id){ $(id).min = START; });
+  buildBreakdownSelects();
+  initFolds();
+  setType("in");
+  applyLock();
+  render();
+  setInterval(renderRecent, 60000);
+})();
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function(){
+    navigator.serviceWorker.register("sw.js").catch(function(){});
+  });
+}
+</script>
+</body>
+</html>

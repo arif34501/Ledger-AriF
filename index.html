@@ -251,7 +251,7 @@
     <div id="et-list"></div>
     <p class="et-empty" id="et-list-empty">এই সময়ে কোনো লেনদেন নেই।</p>
   </div>
-  <div class="et-card et-fold" id="et-usd-card">
+  <div class="et-card et-admin-only et-fold" id="et-usd-card">
     <h2 class="et-h et-mini et-crypto">Crypto Currency</h2>
     <div class="et-types">
       <button type="button" class="et-utype on-dep et-on" data-utype="dep">Deposit</button>
@@ -301,6 +301,17 @@
       <div class="et-mbtns">
         <button type="button" class="et-mbtn" id="et-mno"></button>
         <button type="button" class="et-mbtn et-mdanger" id="et-myes"></button>
+      </div>
+    </div>
+  </div>
+  <div class="et-modal" id="et-pwmodal" hidden>
+    <div class="et-mbox" role="dialog" aria-modal="true">
+      <p class="et-mtext">অ্যাডমিন পাসকোড লিখুন</p>
+      <input type="password" id="et-pwinput" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="16" placeholder="••••••" style="text-align:center;letter-spacing:6px;font-size:20px" />
+      <p class="et-msg" id="et-pwmsg"></p>
+      <div class="et-mbtns">
+        <button type="button" class="et-mbtn" id="et-pwno">বাতিল</button>
+        <button type="button" class="et-mbtn" id="et-pwyes">ঠিক আছে</button>
       </div>
     </div>
   </div>
@@ -563,17 +574,35 @@
     render();
   }
   $("et-add").addEventListener("click", addEntry);
+  function closePw(){ $("et-pwmodal").hidden = true; $("et-pwinput").value = ""; $("et-pwmsg").textContent = ""; }
+  function trySubmitPw(){
+    if($("et-pwinput").value === ADMIN_CODE){
+      setAdmin(true);
+      closePw();
+      applyLock();
+      render();
+    } else {
+      $("et-pwmsg").textContent = "ভুল পাসকোড।";
+      $("et-pwinput").value = "";
+      $("et-pwinput").focus();
+    }
+  }
   $("et-admin-btn").addEventListener("click", function(){
     if(isAdmin()){
       setAdmin(false);
+      applyLock();
+      render();
     } else {
-      var code = prompt("\u0985\u09cd\u09af\u09be\u09a1\u09ae\u09bf\u09a8 \u09aa\u09be\u09b8\u0995\u09cb\u09a1 \u09b2\u09bf\u0996\u09c1\u09a8:");
-      if(code === null) return;
-      if(code !== ADMIN_CODE){ alert("\u09ad\u09c1\u09b2 \u09aa\u09be\u09b8\u0995\u09cb\u09a1\u0964"); return; }
-      setAdmin(true);
+      $("et-pwmsg").textContent = "";
+      $("et-pwinput").value = "";
+      $("et-pwmodal").hidden = false;
+      $("et-pwinput").focus();
     }
-    applyLock();
-    render();
+  });
+  $("et-pwyes").addEventListener("click", trySubmitPw);
+  $("et-pwno").addEventListener("click", closePw);
+  $("et-pwinput").addEventListener("keydown", function(e){
+    if(e.key === "Enter"){ e.preventDefault(); trySubmitPw(); }
   });
   document.querySelectorAll(".et-type").forEach(function(b){
     b.addEventListener("click", function(){ setType(b.getAttribute("data-type")); });

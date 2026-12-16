@@ -166,6 +166,9 @@
   .et-wrap .et-mbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .et-wrap .et-mbtn{min-height:44px;border-radius:12px;border:1.5px solid #3b82f6;background:#060b16;color:#ffffff;font-size:15px;font-weight:700}
   .et-wrap .et-mbtn.et-mdanger{border-color:#f43f5e;background:#2a0a14;color:#fecdd3}
+  .et-wrap .et-txid .et-bkhead{flex-wrap:nowrap;gap:8px}
+  .et-wrap .et-txid .et-bkhead select.et-flt{flex:1 1 auto;min-width:72px;max-width:140px;margin:0 auto}
+  .et-wrap .et-txid .et-bkhead .et-bk-total{margin-left:0;flex:0 0 auto}
   @media (max-width:360px){
     .et-wrap .et-sum{grid-template-columns:1fr}
     .et-wrap .et-two{grid-template-columns:1fr}
@@ -281,6 +284,11 @@
     <div class="et-txid et-admin-only" style="margin-top:14px">
       <div class="et-bkhead">
         <h2 class="et-h et-mini et-sub et-txid-h" id="et-txid-h">TXID</h2>
+        <select id="et-txid-sel" class="et-flt" aria-label="TXID filter">
+          <option value="">Fund</option>
+          <option value="dep">Deposit</option>
+          <option value="wd">Withdraw</option>
+        </select>
         <strong class="et-bk-total et-bal" id="et-txid-total">&#36;0</strong>
       </div>
       <div class="et-fb" id="et-txid-body">
@@ -587,10 +595,18 @@
       $("et-pwinput").focus();
     }
   }
+  function lockNow(){
+    setAdmin(false);
+    applyLock();
+    closePw();
+    document.querySelectorAll(".et-card").forEach(function(card){ setFold(card, false); });
+    setTx(false);
+  }
+  document.addEventListener("visibilitychange", function(){ if(document.hidden) lockNow(); });
+  window.addEventListener("pagehide", lockNow);
   $("et-admin-btn").addEventListener("click", function(){
     if(isAdmin()){
-      setAdmin(false);
-      applyLock();
+      lockNow();
       render();
     } else {
       $("et-pwmsg").textContent = "";
@@ -662,15 +678,18 @@
     $("et-usd-res-l").textContent = net > 0 ? "Profit" : (net < 0 ? "Loss" : "Profit / Loss");
     res.textContent = usdFmt(Math.abs(net));
     res.style.color = col;
+    var fv = $("et-txid-sel").value;
     var tt = $("et-txid-total");
-    setAmt(tt, (net > 0 ? "+" : (net < 0 ? "−" : "")) + usdFmt(Math.abs(net)));
-    tt.style.color = col;
+    if(fv === "dep"){ setAmt(tt, usdFmt(dep)); tt.style.color = "#fb7185"; }
+    else if(fv === "wd"){ setAmt(tt, usdFmt(wd)); tt.style.color = "#4ade80"; }
+    else { setAmt(tt, (net > 0 ? "+" : (net < 0 ? "\u2212" : "")) + usdFmt(Math.abs(net))); tt.style.color = col; }
     var box = $("et-txid-list");
     box.innerHTML = "";
     var items = usd.slice().sort(function(a, b){
       if(a.date !== b.date) return a.date < b.date ? -1 : 1;
       return a.created - b.created;
     });
+    if(fv === "dep" || fv === "wd") items = items.filter(function(e){ return e.type === fv; });
     items.forEach(function(e, i){
       var item = document.createElement("div"); item.className = "et-item";
       var rn = document.createElement("span"); rn.className = "et-rn"; rn.textContent = String(i + 1);
@@ -712,6 +731,7 @@
     $("et-txid-body").hidden = !open;
     $("et-txid-h").parentNode.classList.toggle("open", open);
   }
+  $("et-txid-sel").addEventListener("change", function(){ renderUsd(); setTx(true); });
   $("et-txid-h").addEventListener("click", function(){ setTx($("et-txid-body").hidden); });
   setTx(false);
   /* ---------- fold / unfold ---------- */
@@ -754,6 +774,7 @@
   buildBreakdownSelects();
   initFolds();
   setType("in");
+  setAdmin(false);
   applyLock();
   render();
   setInterval(renderRecent, 60000);

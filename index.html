@@ -169,6 +169,10 @@
   .et-wrap .et-txid .et-bkhead{flex-wrap:nowrap;gap:8px}
   .et-wrap .et-txid .et-bkhead select.et-flt{flex:1 1 auto;min-width:72px;max-width:140px;margin:0 auto}
   .et-wrap .et-txid .et-bkhead .et-bk-total{margin-left:0;flex:0 0 auto}
+  .et-wrap .et-ds{margin-top:90px;display:flex;flex-direction:column;align-items:flex-start}
+  .et-wrap .et-ds-panel{margin-top:8px;padding:10px;border:1px solid #1e3a5f;border-radius:12px;background:#060b16}
+  .et-wrap .et-ds-panel[hidden]{display:none}
+  .et-wrap .et-ds-row{display:flex;gap:10px;flex-wrap:wrap}
   @media (max-width:360px){
     .et-wrap .et-sum{grid-template-columns:1fr}
     .et-wrap .et-two{grid-template-columns:1fr}
@@ -302,6 +306,17 @@
     <p class="et-note">শুধু গত ১২ ঘণ্টায় যোগ করা লেনদেন এখানে থাকে। ভুল হলে মুছে ফেলুন।</p>
     <div id="et-recent"></div>
     <p class="et-empty" id="et-recent-empty">গত ১২ ঘণ্টায় কোনো লেনদেন নেই।</p>
+  </div>
+  <div class="et-ds">
+    <button type="button" class="et-reset" id="et-ds-btn" style="color:#93c5fd;border-color:#3b82f6">Data &amp; Storage</button>
+    <div class="et-ds-panel" id="et-ds-panel" hidden>
+      <div class="et-ds-row">
+        <button type="button" class="et-reset" id="et-backup" style="color:#93c5fd;border-color:#3b82f6;min-width:110px">Backup</button>
+        <button type="button" class="et-reset" id="et-upload" style="color:#93c5fd;border-color:#3b82f6;min-width:110px">Upload</button>
+      </div>
+      <input type="file" id="et-restore-file" accept=".json,application/json" style="display:none" />
+      <p class="et-msg" id="et-bk-msg" style="margin:8px 0 0;text-align:left"></p>
+    </div>
   </div>
   <div class="et-modal" id="et-modal" hidden>
     <div class="et-mbox" role="dialog" aria-modal="true">
@@ -601,6 +616,7 @@
     closePw();
     document.querySelectorAll(".et-card").forEach(function(card){ setFold(card, false); });
     setTx(false);
+    $("et-ds-panel").hidden = true;
   }
   document.addEventListener("visibilitychange", function(){ if(document.hidden) lockNow(); });
   window.addEventListener("pagehide", lockNow);
@@ -734,6 +750,62 @@
   $("et-txid-sel").addEventListener("change", function(){ renderUsd(); setTx(true); });
   $("et-txid-h").addEventListener("click", function(){ setTx($("et-txid-body").hidden); });
   setTx(false);
+  /* ---------- Backup / Upload ---------- */
+  function bkMsg(t){ $("et-bk-msg").textContent = t; }
+  function doBackup(){
+    var data = { app: "joyarif-hisab", version: 1, exported: new Date().toISOString(), start: START, entries: entries, usd: usd };
+    var blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "hisab-backup-" + todayStr() + ".json";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+    bkMsg("ব্যাকআপ ফাইল নামানো হয়েছে।");
+  }
+  function validMain(e){
+    return e && typeof e.id === "string" && (e.type === "in" || e.type === "out") && typeof e.amount === "number" && e.amount > 0 && typeof e.cat === "string" && typeof e.date === "string";
+  }
+  function validUsd(e){
+    return e && typeof e.id === "string" && (e.type === "dep" || e.type === "wd") && typeof e.amount === "number" && e.amount > 0 && typeof e.date === "string";
+  }
+  function onRestoreFile(file){
+    var rd = new FileReader();
+    rd.onload = function(){
+      var d;
+      try{ d = JSON.parse(rd.result); }catch(err){ bkMsg("ফাইলটি পড়া যায়নি।"); return; }
+      if(!d || d.app !== "joyarif-hisab" || !Array.isArray(d.entries) || !Array.isArray(d.usd)){ bkMsg("এটা সঠিক ব্যাকআপ ফাইল নয়।"); return; }
+      var haveM = {}, haveU = {};
+      entries.forEach(function(e){ haveM[e.id] = 1; });
+      usd.forEach(function(e){ haveU[e.id] = 1; });
+      var newM = d.entries.filter(function(e){ return validMain(e) && !haveM[e.id]; });
+      var newU = d.usd.filter(function(e){ return validUsd(e) && !haveU[e.id]; });
+      var n = newM.length + newU.length;
+      if(!n){ bkMsg("নতুন কোনো তথ্য নেই, সব আগে থেকেই আছে।"); return; }
+      askDelete(n + "টি নতুন এন্ট্রি যোগ হবে। চালিয়ে যাবেন?", "যোগ করুন", "না", function(){
+        entries = entries.concat(newM);
+        usd = usd.concat(newU);
+        save(); saveUsd();
+        if(typeof d.start === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d.start) && d.start < START){
+          try{ localStorage.setItem(START_KEY, d.start); }catch(e){}
+        }
+        START = initStart();
+        ["et-date", "et-from", "et-to"].forEach(function(id){ $(id).min = START; });
+        $("et-from").value = START;
+        render();
+        bkMsg(n + "টি এন্ট্রি ফিরিয়ে আনা হয়েছে।");
+      });
+    };
+    rd.readAsText(file);
+  }
+  $("et-ds-btn").addEventListener("click", function(){ $("et-ds-panel").hidden = !$("et-ds-panel").hidden; });
+  $("et-backup").addEventListener("click", doBackup);
+  $("et-upload").addEventListener("click", function(){ $("et-restore-file").click(); });
+  $("et-restore-file").addEventListener("change", function(){
+    var f = this.files && this.files[0];
+    this.value = "";
+    if(f) onRestoreFile(f);
+  });
   /* ---------- fold / unfold ---------- */
   function setFold(card, open){
     var h = card.querySelector(".et-tg");

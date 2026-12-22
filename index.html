@@ -9,6 +9,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="আয়-ব্যয়">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;700;800;900&family=Tinos:wght@400;700&display=swap">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -19,7 +22,7 @@
 <style>
   .et-wrap, .et-wrap *{box-sizing:border-box}
   .et-wrap{
-    font-family:"Hind Siliguri","Segoe UI",Arial,sans-serif;
+    font-family:"Times New Roman",Tinos,"Noto Serif Bengali",serif;
     color:#ffffff;max-width:100%;width:100%;margin:0 auto;padding:11px;line-height:1.35;
     -webkit-font-smoothing:antialiased;
   }
@@ -126,7 +129,7 @@
   .et-wrap .et-bkhead.open{margin-bottom:10px}
   .et-wrap .et-bk-total small{font-size:11px;font-weight:700;color:#d4af37;margin-right:4px;letter-spacing:.2px}
   .et-wrap .et-bk-total b{font-weight:800}
-  .et-wrap .et-h.et-big{font-size:19px;font-weight:900;line-height:1.2;flex:1 1 100%}
+  .et-wrap .et-h.et-big{font-size:17.7px;font-weight:900;line-height:1.2;flex:1 1 100%}
   .et-wrap .et-h.et-big::before{height:1em;width:5px}
   .et-wrap .et-bkhead{row-gap:8px}
   .et-wrap .et-bkhead select.et-flt{background:#000;color:#facc15;border:1px solid #3b82f6;font-weight:800;text-align:center;text-align-last:center;padding:7px 10px}
@@ -173,6 +176,85 @@
   .et-wrap .et-ds-panel{margin-top:8px;padding:10px;border:1px solid #1e3a5f;border-radius:12px;background:#060b16}
   .et-wrap .et-ds-panel[hidden]{display:none}
   .et-wrap .et-ds-row{display:flex;gap:10px;flex-wrap:wrap}
+  /* Income/Expense: মেনু ও Amount বক্স একসাথে ডানে */
+  .et-wrap #et-in-sel,.et-wrap #et-out-sel{margin-left:auto;flex:0 0 auto;min-width:0;max-width:100%;padding:6px 6px 6px 8px}
+  .et-wrap #et-in-total,.et-wrap #et-out-total{margin-left:0}
+  /* হিসাব কার্ড: তারিখ বাটন ও তালিকা */
+  .et-wrap .et-dhead{flex-wrap:nowrap}
+  .et-wrap .et-dhead .et-h.et-big{flex:1 1 auto}
+  .et-wrap .et-dbtn{flex:0 0 auto;background:#060b16;border:1.5px solid #1e3a5f;color:#fff;font-size:15px;font-weight:700;padding:7px 14px;border-radius:10px}
+  .et-wrap .et-dbtn.open{border-color:#d4af37;color:#facc15}
+  .et-wrap .et-dpanel{margin-bottom:12px;padding:8px 10px;border:1px solid #1e3a5f;border-radius:12px;background:#060b16}
+  .et-wrap .et-dpanel[hidden],.et-wrap .et-selchip[hidden]{display:none}
+  .et-wrap .et-dtop{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;color:#94a3b8;font-size:12px}
+  .et-wrap .et-sortbtn{display:flex;align-items:center;background:#060b16;border:1.5px solid #1e3a5f;color:#d4af37;padding:3px 6px;border-radius:10px}
+  .et-wrap .et-sortbtn svg{width:22px;height:22px}
+  .et-wrap .et-sortbtn svg text{font-family:"Times New Roman",Tinos,"Noto Serif Bengali",serif;font-weight:800;font-size:9px;fill:currentColor}
+  .et-wrap .et-sortbtn svg path{stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .et-wrap .et-dlist{max-height:240px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}   /* ৫টি তারিখ দেখা যায়, বাকিগুলো স্ক্রল */
+  .et-wrap .et-drow{display:flex;align-items:center;gap:10px;width:100%;height:46px;padding:0;background:none;border:0;border-bottom:1px solid #1e3a5f;color:inherit;text-align:left}
+  .et-wrap .et-drow b{flex:1;min-width:0;font-size:14px;color:#9fd3ff}
+  .et-wrap .et-drow.open b{color:#facc15}
+  .et-wrap .et-drow small{font-size:12px;color:#e8a87c}
+  .et-wrap .et-drow .et-dnet{font-size:13px;font-weight:800;white-space:nowrap}
+  .et-wrap .et-dsub.et-biglist{max-height:none;overflow:visible;border:0;padding:4px 0 8px;background:transparent}
+  .et-wrap .et-selchip{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;padding:7px 10px;border:1px solid #d4af37;border-radius:10px;background:#060b16;color:#facc15;font-size:13px;font-weight:700}
+  .et-wrap .et-selchip button{background:none;border:0;color:#fca5a5;font-size:16px;padding:0 4px}
+  .et-wrap .et-btotal{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px;padding-top:10px;border-top:2px solid #d4af37;font-weight:700;color:#cbd5e1}
+  .et-wrap .et-btotal b{font-size:20px;font-weight:800}
+  /* TXID এর ভিতরের লেখা 1pt বড় */
+  .et-wrap #et-txid-list .et-cat{font-size:calc(11px + 1pt)}
+  .et-wrap #et-txid-list .et-meta{font-size:calc(10px + 1pt)}
+  .et-wrap #et-txid-list .et-amt{font-size:calc(11px + 1pt)}
+  .et-wrap #et-txid-list .et-rn{font-size:calc(11px + 1pt)}
+  .et-wrap #et-txid-empty{font-size:calc(14px + 1pt)}
+  .et-wrap #et-txid-body .et-btotal{font-size:calc(16px + 1pt)}
+  .et-wrap #et-txid-body .et-btotal b{font-size:calc(20px + 1pt)}
+  /* Financial Transactions */
+  .et-wrap .et-ltypes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+  .et-wrap .et-ltype{min-height:42px;border-radius:12px;border:2px solid #1e3a5f;background:#060b16;color:#cbd5e1;font-size:14px;font-weight:700;padding:4px}
+  .et-wrap .et-ltype.et-on{border-color:#d4af37;color:#facc15;background:#1c1706}
+  .et-wrap .et-addname{display:flex;gap:8px}
+  .et-wrap .et-addname[hidden]{display:none}
+  .et-wrap .et-lnbtn{min-width:104px}
+  .et-wrap .et-pcard{margin-bottom:12px;padding:3px;border-radius:22px;background:linear-gradient(135deg,#f7e7a1,#b8891f 30%,#fff3bf 52%,#a87816 75%,#f3dc85);box-shadow:0 14px 32px rgba(0,0,0,.55),0 0 18px rgba(212,175,55,.22)}
+  .et-wrap .et-pcard[hidden]{display:none}
+  .et-wrap .et-pin{border-radius:19px;overflow:hidden;background:linear-gradient(170deg,#101a33,#070b17 60%)}
+  .et-wrap .et-phead{padding:18px 14px 16px;text-align:center;background:radial-gradient(circle at 50% 0%,#2b3a67,#0d1530 70%);border-bottom:1px solid rgba(212,175,55,.45)}
+  .et-wrap .et-pname{font-size:24px;font-weight:900;color:#ffd866;letter-spacing:.3px;word-break:break-word;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+  .et-wrap .et-pbal{display:inline-block;margin-top:11px;padding:7px 20px;border-radius:999px;font-size:17px;font-weight:800;border:1px solid rgba(255,255,255,.35);box-shadow:0 6px 16px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.3)}
+  .et-wrap .et-pbal.due{background:linear-gradient(135deg,#047857,#10b981);color:#fff}
+  .et-wrap .et-pbal.owe{background:linear-gradient(135deg,#9f1239,#e11d48);color:#fff}
+  .et-wrap .et-pbal.nil{background:linear-gradient(135deg,#1e40af,#3b82f6);color:#fff}
+  .et-wrap .et-pstats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:12px 10px 2px}
+  .et-wrap .et-pstat{border-radius:14px;padding:10px 3px;text-align:center;font-size:12px;font-weight:700;border:1.5px solid transparent;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+  .et-wrap .et-pstat b{display:block;font-size:16px;margin-top:3px;word-break:break-all}
+  .et-wrap .et-pstat.on{border-color:#ffd866;box-shadow:0 0 0 2px rgba(255,216,102,.35)}
+  .et-wrap .et-pstat:active{transform:scale(.97)}
+  .et-wrap .et-plist{padding:4px 10px 12px;max-height:380px;overflow-y:auto}
+  .et-wrap .et-prow{margin-top:8px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.045);border:1px solid rgba(212,175,55,.2);border-left:4px solid}
+  .et-wrap .et-prow.out{border-left-color:#fb7185}
+  .et-wrap .et-prow.in{border-left-color:#34d399}
+  .et-wrap .et-pline{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px;font-weight:700}
+  .et-wrap .et-pline span:last-child{white-space:nowrap;font-size:16px;font-weight:800}
+  .et-wrap .et-psmall{font-size:12px;color:#aab6cf;margin-top:3px;word-break:break-word}
+  /* নামের কার্ড: সব লেখা গাঢ় হলুদ ও বোল্ড */
+  .et-wrap .et-pcard .et-pin *{color:#ffc400 !important;font-weight:800 !important}
+  .et-wrap .et-pcard .et-pname{font-weight:900 !important}
+  .et-wrap .et-pcard .et-pbal.due{background:#7dff3a}
+  .et-wrap .et-pcard .et-pbal.owe{background:#ff2b2b}
+  .et-wrap .et-pcard .et-pbal.nil{background:#2a0650}
+  .et-wrap .et-pcard .et-pin .et-pbal.due,.et-wrap .et-pcard .et-pin .et-pbal.owe{color:#000 !important;font-weight:900 !important}
+  .et-wrap .et-lsum .et-box strong{font-size:15px}
+  .et-wrap .et-person{display:flex;align-items:center;margin-bottom:6px}
+  .et-wrap .et-pbtn{flex:1;min-width:0;display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;background:#060b16;border:1px solid #1e3a5f;border-radius:12px;padding:8px 10px;color:#fff;font-size:14px;font-weight:700}
+  .et-wrap .et-pbtn span:first-child{min-width:0;word-break:break-word}
+  .et-wrap .et-pbtn span:last-child{flex:0 0 auto;font-size:13px}
+  /* নাম ডিলিট আইকন: ছোট, একদম ডানে */
+  .et-wrap .et-person{gap:4px}
+  .et-wrap .et-person .et-trash{flex:0 0 22px;width:22px;height:22px;border-radius:6px;border-width:1px;margin-left:auto}
+  .et-wrap .et-person .et-trash svg{width:12px;height:12px}
+
   @media (max-width:360px){
     .et-wrap .et-sum{grid-template-columns:1fr}
     .et-wrap .et-two{grid-template-columns:1fr}
@@ -212,20 +294,15 @@
     <button type="button" class="et-reset" id="et-admin-btn" style="color:#93c5fd;border-color:#3b82f6">Md. Ariful Islam</button>
   </div>
   <div class="et-card et-admin-only">
-    <div class="et-bkhead">
-      <h2 class="et-h et-big">Date</h2>
-      <strong class="et-bk-total et-bal" id="et-date-total">&#2547;0</strong>
+    <div class="et-bkhead et-dhead">
+      <h2 class="et-h et-big">হিসাব</h2>
+      <button type="button" class="et-dbtn" id="et-dbtn">তারিখ</button>
     </div>
-    <div class="et-two et-row">
-      <div>
-        <label for="et-from">Start Date</label>
-        <input type="date" id="et-from" />
-      </div>
-      <div>
-        <label for="et-to">Last Date</label>
-        <input type="date" id="et-to" />
-      </div>
+    <div class="et-dpanel" id="et-dpanel" hidden>
+      <div class="et-dtop"><span>যেসব তারিখে লেনদেন যোগ হয়েছে</span><button type="button" class="et-sortbtn" id="et-dsort" aria-label="A-Z ক্রম পরিবর্তন"></button></div>
+      <div class="et-dlist" id="et-dlist"></div>
     </div>
+    <div class="et-selchip" id="et-selchip" hidden></div>
     <div class="et-sum">
       <div class="et-box"><small>&#2478;&#2507;&#2463; &#2438;&#2479;&#2492;</small><strong class="et-inc" id="et-sum-in">&#2547;0</strong></div>
       <div class="et-box"><small>&#2478;&#2507;&#2463; &#2476;&#2509;&#2479;&#2479;&#2492;</small><strong class="et-exp" id="et-sum-out">&#2547;0</strong></div>
@@ -240,6 +317,7 @@
     </div>
     <div class="et-biglist" id="et-in-list"></div>
     <p class="et-empty" id="et-in-empty">কোনো তথ্য নেই।</p>
+    <div class="et-btotal"><span>মোট আয়</span><b class="et-inc" id="et-in-btotal">&#2547;0</b></div>
   </div>
   <div class="et-card et-admin-only">
     <div class="et-bkhead">
@@ -249,6 +327,7 @@
     </div>
     <div class="et-biglist" id="et-out-list"></div>
     <p class="et-empty" id="et-out-empty">কোনো তথ্য নেই।</p>
+    <div class="et-btotal"><span>মোট ব্যয়</span><b class="et-exp" id="et-out-btotal">&#2547;0</b></div>
   </div>
   <div class="et-card et-admin-only">
     <div class="et-bkhead">
@@ -298,7 +377,55 @@
       <div class="et-fb" id="et-txid-body">
         <div class="et-biglist et-small" id="et-txid-list"></div>
         <p class="et-empty" id="et-txid-empty">No entries.</p>
+        <div class="et-btotal"><span id="et-txid-bl">Total</span><b class="et-bal" id="et-txid-btotal">&#36;0</b></div>
       </div>
+    </div>
+  </div>
+  <div class="et-card et-admin-only et-fold" id="et-loan-card">
+    <h2 class="et-h et-mini et-crypto">Financial Transactions</h2>
+    <div class="et-sum et-lsum" style="margin-bottom:8px">
+      <div class="et-box"><small>ঋণ প্রদান</small><strong class="et-exp" id="et-ln-give">&#2547;0</strong></div>
+      <div class="et-box"><small>ঋণ গ্রহণ</small><strong class="et-inc" id="et-ln-take">&#2547;0</strong></div>
+      <div class="et-box"><small>পরিশোধ</small><strong class="et-bal" id="et-ln-pay">&#2547;0</strong></div>
+    </div>
+    <div class="et-two et-row">
+      <div class="et-box"><small>মোট পাওনা অর্থ</small><strong class="et-inc" id="et-ln-recv">&#2547;0</strong></div>
+      <div class="et-box"><small>মোট বকেয়া</small><strong class="et-exp" id="et-ln-owe">&#2547;0</strong></div>
+    </div>
+    <div class="et-row">
+      <label for="et-ln-person">নাম</label>
+      <select id="et-ln-person"></select>
+    </div>
+    <div class="et-pcard" id="et-ln-remain" hidden></div>
+    <div class="et-ltypes">
+      <button type="button" class="et-ltype et-on" data-ltype="give">ঋণ প্রদান</button>
+      <button type="button" class="et-ltype" data-ltype="take">ঋণ গ্রহণ</button>
+    </div>
+    <div class="et-two et-row">
+      <div>
+        <label for="et-ln-amount">Amount (&#2547;)</label>
+        <input type="number" id="et-ln-amount" min="0" step="any" inputmode="decimal" placeholder="0" />
+      </div>
+      <div>
+        <label for="et-ln-date">Date</label>
+        <input type="date" id="et-ln-date" />
+      </div>
+    </div>
+    <div class="et-row">
+      <label for="et-ln-note">Description (Optional)</label>
+      <textarea id="et-ln-note" maxlength="200" placeholder="Details..."></textarea>
+    </div>
+    <button type="button" class="et-add" id="et-ln-add">যোগ করুন</button>
+    <p class="et-msg" id="et-ln-msg"></p>
+    <div style="margin-top:8px">
+      <button type="button" class="et-reset et-lnbtn" id="et-ln-namebtn" style="color:#93c5fd;border-color:#3b82f6">Add Name</button>
+      <div class="et-addname" id="et-ln-namebox" style="margin-top:8px" hidden>
+        <input type="text" id="et-ln-newname" maxlength="40" autocomplete="off" placeholder="নাম লিখুন" aria-label="নাম" />
+        <button type="button" id="et-ln-addname">যোগ</button>
+      </div>
+      <div style="height:8px"></div>
+      <button type="button" class="et-reset et-lnbtn" id="et-ln-listbtn" style="color:#93c5fd;border-color:#3b82f6">সবার নাম</button>
+      <div id="et-ln-panel" style="margin-top:10px" hidden></div>
     </div>
   </div>
   <div class="et-card et-admin-only">
@@ -345,13 +472,16 @@
   var KEY = "et-entries-v1";
   var CATS = {
     in:  ["বেতন", "ব্যবসা", "অনলাইন", "উপহার", "অন্যান্য"],
-    out: ["খাবার", "বাড়িভাড়া", "বিদ্যুৎ", "মোবাইল ও ইন্টারনেট", "স্বাস্থ্য", "কল্যাণমূলক খাত", "যাতায়াত", "শিক্ষা", "কেনাকাটা", "পরিবার", "ব্যক্তিগত", "ব্যবসা", "চাকরি", "সঞ্চয়", "অন্যান্য"]
+    out: ["খাবার", "বাড়িভাড়া", "বিদ্যুৎ", "মোবাইল ও ইন্টারনেট", "স্বাস্থ্য", "কল্যাণমূলক খাত", "যাতায়াত", "শিক্ষা", "কেনাকাটা", "পরিবার", "ব্যক্তিগত", "ব্যবসা", "চাকরি", "সঞ্চয়", "সেলুন খরচ", "অন্যান্য"]
   };
   var COLORS = ["#3b82f6","#f43f5e","#22c55e","#f59e0b","#a855f7","#06b6d4","#ec4899","#84cc16","#f97316","#64748b","#14b8a6","#eab308","#ef4444","#8b5cf6","#0ea5e9","#fb923c"];
   var entries = [];
   var START = "";   /* হিসাব শুরুর তারিখ : এর আগের তারিখ দেওয়া যাবে না */
   var START_KEY = "et-start-v1";
   var type = "in";
+  var selDate = null, dlOpen = false, dlAsc = false;   /* হিসাব কার্ডের তারিখ বাছাই */
+  var MONTHS = ["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
+  var DAYN = ["রবিবার","সোমবার","মঙ্গলবার","বুধবার","বৃহস্পতিবার","শুক্রবার","শনিবার"];
   var ADMIN_CODE = "260304"; /* \u09aa\u09be\u09b8\u0995\u09cb\u09a1 \u09ac\u09a6\u09b2\u09be\u09a4\u09c7 \u098f\u0987 \u09b2\u09be\u0987\u09a8\u099f\u09bf \u09ac\u09a6\u09b2\u09be\u09a8 */
   var ADMIN_KEY = "et-admin-on";
   function isAdmin(){
@@ -421,11 +551,8 @@
   var TRASH = '<svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>';
   var HALF_DAY = 12 * 60 * 60 * 1000;
   function rangeEntries(){
-    var a = $("et-from").value, b = $("et-to").value;
-    if(a && b && a > b){ var t = a; a = b; b = t; }
-    return entries.filter(function(e){
-        return (!a || e.date >= a) && (!b || e.date <= b);
-      })
+    if(selDate && !entries.some(function(e){ return e.date === selDate; })) selDate = null;
+    return entries.filter(function(e){ return !selDate || e.date === selDate; })
       .sort(function(x, y){
         if(x.date !== y.date) return x.date < y.date ? 1 : -1;
         return y.created - x.created;
@@ -464,6 +591,14 @@
       });
     });
   }
+  /* আয়/ব্যয় মেনু : চওড়া হবে শুধু নির্বাচিত লেখার মাপে */
+  var _cv = document.createElement("canvas").getContext("2d");
+  function fitSel(sel){
+    var o = sel.options[sel.selectedIndex]; if(!o) return;
+    var cs = getComputedStyle(sel);
+    _cv.font = cs.fontWeight + " " + cs.fontSize + " " + cs.fontFamily;
+    sel.style.width = Math.ceil(_cv.measureText(o.textContent).width + 8 + 6 + 20 + 4) + "px";
+  }
   function renderBreakdown(t, list){
     var cat = $(BK[t].sel).value;
     var items = list.filter(function(e){ return e.type === t && (!cat || e.cat === cat); });
@@ -486,6 +621,7 @@
       box.appendChild(item);
     });
     setAmt($(BK[t].tot), money(total));
+    $("et-" + t + "-btotal").textContent = money(total);
     $("et-" + t + "-empty").style.display = items.length ? "none" : "block";
   }
   function renderRecent(){
@@ -493,6 +629,7 @@
     var items = [];
     entries.forEach(function(e){ if(e.created && now - e.created < HALF_DAY) items.push({ src: "main", e: e }); });
     usd.forEach(function(e){ if(e.created && now - e.created < HALF_DAY) items.push({ src: "usd", e: e }); });
+    loans.forEach(function(e){ if(e.created && now - e.created < HALF_DAY) items.push({ src: "loan", e: e }); });
     items.sort(function(a, b){ return b.e.created - a.e.created; });
     var box = $("et-recent");
     box.innerHTML = "";
@@ -521,6 +658,10 @@
       del.setAttribute("aria-label", isUsd ? "Delete" : "মুছুন");
       del.setAttribute("data-id", e.id);
       del.setAttribute("data-src", it.src);
+      if(it.src === "loan"){
+        cat.textContent = personName(e.person) + " • " + loanLabel(e, splitLoans()[e.id]);
+        loanAmt(amt, e);
+      }
       item.appendChild(rn); item.appendChild(body); item.appendChild(amt); item.appendChild(del);
       box.appendChild(item);
     });
@@ -543,16 +684,16 @@
     $("et-sum-out").textContent = money(totalOut);
     $("et-sum-bal").textContent = money(totalIn - totalOut);
     $("et-sum-bal").style.color = (totalIn - totalOut) < 0 ? "#fb7185" : "#60a5fa";
-    var dt = $("et-date-total");
-    setAmt(dt, money(totalIn - totalOut));
-    dt.style.color = (totalIn - totalOut) < 0 ? "#fb7185" : "#60a5fa";
+    renderDates();
     var tx = $("et-tx-total");
     setAmt(tx, money(totalIn - totalOut));
     tx.style.color = (totalIn - totalOut) < 0 ? "#fb7185" : "#60a5fa";
     renderBreakdown("in", list);
     renderBreakdown("out", list);
+    fitSel($("et-in-sel")); fitSel($("et-out-sel"));
     renderRecent();
     renderUsd();
+    renderLoan();
     /* transactions (দেখার জন্য, এখানে মোছার সুবিধা নেই) */
     var box = $("et-list");
     box.innerHTML = "";
@@ -576,6 +717,85 @@
     });
     $("et-list-empty").style.display = list.length ? "none" : "block";
   }
+  /* ---------- হিসাব কার্ড : তারিখ তালিকা ---------- */
+  function prettyD(s){ var p = s.split("-").map(Number); return bnNum(p[2]) + " " + MONTHS[p[1] - 1] + " " + bnNum(p[0]); }
+  function dayN(s){ var p = s.split("-").map(Number); return DAYN[new Date(p[0], p[1] - 1, p[2]).getDay()]; }
+  function sortIc(asc){
+    return '<svg viewBox="0 0 24 24"><text x="1" y="9">A</text><text x="1" y="21">Z</text><path d="' + (asc ? "M18 5v14M14.5 15.5L18 19l3.5-3.5" : "M18 19V5M14.5 8.5L18 5l3.5 3.5") + '"/></svg>';
+  }
+  function renderDates(){
+    $("et-dpanel").hidden = !dlOpen;
+    $("et-dbtn").classList.toggle("open", dlOpen);
+    $("et-dsort").innerHTML = sortIc(dlAsc);
+    var chip = $("et-selchip");
+    if(selDate){
+      chip.hidden = false;
+      chip.innerHTML = "";
+      var tx = document.createElement("span"); tx.textContent = "তারিখ: " + prettyD(selDate) + " · " + dayN(selDate);
+      var x = document.createElement("button"); x.type = "button"; x.id = "et-selclear"; x.textContent = "\u2715"; x.setAttribute("aria-label", "সব তারিখ দেখান");
+      chip.appendChild(tx); chip.appendChild(x);
+    } else { chip.hidden = true; }
+    if(!dlOpen) return;
+    var box = $("et-dlist"), prev = box.scrollTop;
+    box.innerHTML = "";
+    var map = {};
+    entries.forEach(function(e){ (map[e.date] = map[e.date] || []).push(e); });
+    var days = Object.keys(map).sort();
+    if(!dlAsc) days.reverse();
+    if(!days.length){
+      var em = document.createElement("p"); em.className = "et-empty"; em.textContent = "এখনো কোনো তারিখে লেনদেন যোগ হয়নি।";
+      box.appendChild(em); return;
+    }
+    days.forEach(function(d, n){
+      var list = map[d], inn = 0, out = 0;
+      list.forEach(function(e){ if(e.type === "in") inn += e.amount; else out += e.amount; });
+      var net = inn - out, open = selDate === d;
+      var wrap = document.createElement("div");
+      var row = document.createElement("button"); row.type = "button"; row.className = "et-drow" + (open ? " open" : ""); row.setAttribute("data-d", d);
+      var rn = document.createElement("span"); rn.className = "et-rn"; rn.textContent = bnNum(n + 1);
+      var b = document.createElement("b"); b.textContent = prettyD(d);
+      var sm = document.createElement("small"); sm.textContent = dayN(d);
+      var nt = document.createElement("span"); nt.className = "et-dnet"; nt.textContent = (net < 0 ? "\u2212" : "") + money(Math.abs(net)); nt.style.color = net < 0 ? "#fb7185" : "#4ade80";
+      row.appendChild(rn); row.appendChild(b); row.appendChild(sm); row.appendChild(nt);
+      wrap.appendChild(row);
+      if(open){
+        var sub = document.createElement("div"); sub.className = "et-biglist et-small et-dsub";
+        list.slice().sort(function(a, c){ return (a.created || 0) - (c.created || 0); }).forEach(function(e, i){
+          var item = document.createElement("div"); item.className = "et-item";
+          var r2 = document.createElement("span"); r2.className = "et-rn"; r2.textContent = bnNum(i + 1);
+          var body = document.createElement("div"); body.className = "et-body";
+          var c = document.createElement("div"); c.className = "et-cat"; c.textContent = e.cat;
+          var meta = document.createElement("div"); meta.className = "et-meta";
+          meta.textContent = (e.created ? timeStr(e.created) : "") + (e.note ? (e.created ? " \u2022 " : "") + e.note : "");
+          body.appendChild(c); if(meta.textContent) body.appendChild(meta);
+          var amt = document.createElement("span");
+          amt.className = "et-amt " + (e.type === "in" ? "et-inc" : "et-exp");
+          amt.textContent = (e.type === "in" ? "+" : "\u2212") + money(e.amount);
+          item.appendChild(r2); item.appendChild(body); item.appendChild(amt);
+          sub.appendChild(item);
+        });
+        wrap.appendChild(sub);
+      }
+      box.appendChild(wrap);
+    });
+    box.scrollTop = prev;
+  }
+  $("et-dbtn").addEventListener("click", function(){
+    var card = this.closest(".et-card"), bd = card.querySelector(".et-fb");
+    if(bd.hidden){ setFold(card, true); dlOpen = true; } else { dlOpen = !dlOpen; }
+    renderDates();
+  });
+  $("et-dsort").addEventListener("click", function(){ dlAsc = !dlAsc; renderDates(); });
+  $("et-dlist").addEventListener("click", function(e){
+    var r = e.target.closest ? e.target.closest(".et-drow") : null;
+    if(!r) return;
+    var d = r.getAttribute("data-d");
+    selDate = (selDate === d) ? null : d;
+    render();
+  });
+  $("et-selchip").addEventListener("click", function(e){
+    if(e.target && e.target.id === "et-selclear"){ selDate = null; render(); }
+  });
   /* ---------- actions ---------- */
   function addEntry(){
     var amount = parseFloat($("et-amount").value);
@@ -591,9 +811,6 @@
     $("et-amount").value = "";
     $("et-note").value = "";
     msg("\u09af\u09cb\u0997 \u09b9\u09af\u09bc\u09c7\u099b\u09c7\u0964");
-    /* নতুন যোগ করা তারিখ যেন Start/Last Date এর মধ্যে থাকে */
-    if($("et-from").value && date < $("et-from").value) $("et-from").value = date;
-    if($("et-to").value && date > $("et-to").value) $("et-to").value = date;
     render();
   }
   $("et-add").addEventListener("click", addEntry);
@@ -615,8 +832,14 @@
     applyLock();
     closePw();
     document.querySelectorAll(".et-card").forEach(function(card){ setFold(card, false); });
-    setTx(false);
+    setFold($("et-dbtn").closest(".et-card"), true);   /* হিসাব কার্ডের তথ্য সবসময় খোলা, শুধু তারিখ তালিকা লুকানো */
+    setTx(true);
+    selDate = null; dlOpen = false;
     $("et-ds-panel").hidden = true;
+    $("et-ln-panel").hidden = true;
+    $("et-ln-namebox").hidden = true;
+    openPerson = null;
+    cardFilter = "";
   }
   document.addEventListener("visibilitychange", function(){ if(document.hidden) lockNow(); });
   window.addEventListener("pagehide", lockNow);
@@ -639,8 +862,6 @@
   document.querySelectorAll(".et-type").forEach(function(b){
     b.addEventListener("click", function(){ setType(b.getAttribute("data-type")); });
   });
-  $("et-from").addEventListener("change", function(){ clampDate("et-from"); render(); });
-  $("et-to").addEventListener("change", function(){ clampDate("et-to"); render(); });
   $("et-date").addEventListener("change", function(){ clampDate("et-date"); });
   $("et-in-sel").addEventListener("change", render);
   $("et-out-sel").addEventListener("change", render);
@@ -667,7 +888,8 @@
       isUsd ? "Delete" : "মুছুন",
       isUsd ? "Cancel" : "না",
       function(){
-        if(isUsd){ usd = usd.filter(function(x){ return x.id !== id; }); saveUsd(); }
+        if(btn.getAttribute("data-src") === "loan"){ loans = loans.filter(function(x){ return x.id !== id; }); saveLoan(); }
+        else if(isUsd){ usd = usd.filter(function(x){ return x.id !== id; }); saveUsd(); }
         else { entries = entries.filter(function(x){ return x.id !== id; }); save(); }
         renderUsd();
         render();
@@ -699,6 +921,10 @@
     if(fv === "dep"){ setAmt(tt, usdFmt(dep)); tt.style.color = "#fb7185"; }
     else if(fv === "wd"){ setAmt(tt, usdFmt(wd)); tt.style.color = "#4ade80"; }
     else { setAmt(tt, (net > 0 ? "+" : (net < 0 ? "\u2212" : "")) + usdFmt(Math.abs(net))); tt.style.color = col; }
+    var bt = $("et-txid-btotal"), bl = $("et-txid-bl");
+    if(fv === "dep"){ bl.textContent = "Total Deposit"; bt.textContent = usdFmt(dep); bt.style.color = "#fb7185"; }
+    else if(fv === "wd"){ bl.textContent = "Total Withdraw"; bt.textContent = usdFmt(wd); bt.style.color = "#4ade80"; }
+    else { bl.textContent = net > 0 ? "Total Profit" : (net < 0 ? "Total Loss" : "Total"); bt.textContent = (net > 0 ? "+" : (net < 0 ? "\u2212" : "")) + usdFmt(Math.abs(net)); bt.style.color = col; }
     var box = $("et-txid-list");
     box.innerHTML = "";
     var items = usd.slice().sort(function(a, b){
@@ -749,11 +975,270 @@
   }
   $("et-txid-sel").addEventListener("change", function(){ renderUsd(); setTx(true); });
   $("et-txid-h").addEventListener("click", function(){ setTx($("et-txid-body").hidden); });
-  setTx(false);
+  setTx(true);   /* TXID এর ভেতরের অংশ সবসময় খোলা */
+  /* ---------- Financial Transactions ---------- */
+  var PEOPLE_KEY = "et-people-v1", LOAN_KEY = "et-loans-v1";
+  var LNAME = { give: "ঋণ প্রদান", take: "ঋণ গ্রহণ", pay: "পরিশোধ" };
+  var people = [], loans = [];
+  var ltype = "give", openPerson = null, cardFilter = "";
+  function loadArr(k){
+    try{ var d = JSON.parse(localStorage.getItem(k) || "[]"); return Array.isArray(d) ? d : []; }catch(e){ return []; }
+  }
+  function saveLoan(){
+    try{
+      localStorage.setItem(PEOPLE_KEY, JSON.stringify(people));
+      localStorage.setItem(LOAN_KEY, JSON.stringify(loans));
+    }catch(e){}
+  }
+  function personName(id){
+    var p = people.filter(function(x){ return x.id === id; })[0];
+    return p ? p.name : "";
+  }
+  /* sign: +1 হলে আমার পাওনা বাড়ে, -1 হলে কমে */
+  function balanceOf(id){
+    var c = 0;
+    loans.forEach(function(e){ if(e.person === id) c += e.sign * Math.round(e.amount * 100); });
+    return c / 100;
+  }
+  function balText(b){ return b > 0 ? "পাওনা অর্থ " + money(b) : (b < 0 ? "বকেয়া " + money(-b) : "বাকি নেই"); }
+  function balColor(b){ return b > 0 ? "#4ade80" : (b < 0 ? "#fb7185" : "#60a5fa"); }
+  function loanAmt(el, e){
+    el.className = "et-amt " + (e.sign > 0 ? "et-exp" : "et-inc");
+    el.textContent = (e.sign > 0 ? "−" : "+") + money(e.amount);   /* টাকা হাত থেকে গেলে −, হাতে এলে + */
+  }
+  /* বাকি থাকা অবস্থায় উল্টো দিকে টাকা দিলে/নিলে সেটা নিজে থেকেই পরিশোধ */
+  function splitLoans(){
+    var bal = {}, out = {};
+    loans.slice().sort(function(x, y){
+      if(x.date !== y.date) return x.date < y.date ? -1 : 1;
+      return x.created - y.created;
+    }).forEach(function(e){
+      var b = bal[e.person] || 0, c = Math.round(e.amount * 100);
+      var paid = b * e.sign < 0 ? Math.min(c, Math.abs(b)) : 0;
+      bal[e.person] = b + e.sign * c;
+      out[e.id] = { paid: paid / 100, loan: (c - paid) / 100 };
+    });
+    return out;
+  }
+  function loanLabel(e, part){
+    var name = e.sign > 0 ? LNAME.give : LNAME.take;
+    if(!part.paid) return name;
+    if(!part.loan) return LNAME.pay;
+    return LNAME.pay + " " + money(part.paid) + " + " + name + " " + money(part.loan);
+  }
+  function el(tag, cls, text){
+    var x = document.createElement(tag);
+    if(cls) x.className = cls;
+    if(text !== undefined) x.textContent = text;
+    return x;
+  }
+  /* বাছাই করা নামের বড় কার্ড */
+  function renderRemain(){
+    var id = $("et-ln-person").value, card = $("et-ln-remain");
+    card.hidden = !id;
+    card.innerHTML = "";
+    if(!id) return;
+    var parts = splitLoans();
+    var items = loans.filter(function(e){ return e.person === id; }).sort(function(x, y){
+      if(x.date !== y.date) return x.date < y.date ? -1 : 1;
+      return x.created - y.created;
+    });
+    var sum = { give: 0, take: 0, pay: 0 };
+    items.forEach(function(e){
+      var p = parts[e.id];
+      sum.pay += p.paid;
+      sum[e.sign > 0 ? "give" : "take"] += p.loan;
+    });
+    var total = balanceOf(id);
+    var inner = el("div", "et-pin");
+    var head = el("div", "et-phead");
+    head.appendChild(el("div", "et-pname", personName(id)));
+    var bal = el("div", "et-pbal", balText(total));
+    var state = total > 0 ? " due" : (total < 0 ? " owe" : " nil");
+    bal.className += state;
+    head.appendChild(bal);
+    inner.appendChild(head);
+    var stats = el("div", "et-pstats");
+    [["give", "#3b0d1a", "#fda4af"], ["take", "#06331d", "#86efac"], ["pay", "#0b2447", "#93c5fd"]].forEach(function(c){
+      var box = el("button", "et-pstat" + (cardFilter === c[0] ? " on" : ""), LNAME[c[0]]);
+      box.type = "button";
+      box.setAttribute("data-f", c[0]);
+      box.setAttribute("aria-pressed", String(cardFilter === c[0]));
+      box.style.background = c[1]; box.style.color = c[2];
+      box.appendChild(el("b", "", money(sum[c[0]])));
+      stats.appendChild(box);
+    });
+    inner.appendChild(stats);
+    var list = el("div", "et-plist");
+    var run = 0, n = 0;
+    items.forEach(function(e){
+      run += e.sign * Math.round(e.amount * 100);
+      var part = parts[e.id];
+      if(cardFilter === "pay" && !part.paid) return;
+      if(cardFilter === "give" && !(e.sign > 0 && part.loan)) return;
+      if(cardFilter === "take" && !(e.sign < 0 && part.loan)) return;
+      n++;
+      var row = el("div", "et-prow " + (e.sign > 0 ? "out" : "in"));
+      var line = el("div", "et-pline");
+      line.appendChild(el("span", "", bnNum(n) + ". " + loanLabel(e, parts[e.id])));
+      var amt = el("span"); loanAmt(amt, e); amt.className = e.sign > 0 ? "et-exp" : "et-inc";
+      line.appendChild(amt);
+      row.appendChild(line);
+      row.appendChild(el("div", "et-psmall", prettyD(e.date) + " • অবশিষ্ট: " + balText(run / 100)));
+      if(e.note) row.appendChild(el("div", "et-psmall", e.note));
+      list.appendChild(row);
+    });
+    if(!n) list.appendChild(el("p", "et-empty", "কোনো লেনদেন নেই।"));
+    inner.appendChild(list);
+    card.appendChild(inner);
+  }
+  function renderPeople(){
+    var box = $("et-ln-panel");
+    box.innerHTML = "";
+    if(!people.length){
+      var em = document.createElement("p"); em.className = "et-empty"; em.textContent = "কোনো নাম নেই।";
+      box.appendChild(em); return;
+    }
+    people.forEach(function(p){
+      var b = balanceOf(p.id);
+      var row = document.createElement("div"); row.className = "et-person";
+      var btn = document.createElement("button"); btn.type = "button"; btn.className = "et-pbtn"; btn.setAttribute("data-open", p.id);
+      var n = document.createElement("span"); n.textContent = p.name;
+      var v = document.createElement("span"); v.textContent = balText(b); v.style.color = balColor(b);
+      btn.appendChild(n); btn.appendChild(v);
+      var del = document.createElement("button"); del.type = "button"; del.className = "et-trash"; del.innerHTML = TRASH;
+      del.setAttribute("data-del", p.id); del.setAttribute("aria-label", p.name + " মুছুন");
+      row.appendChild(btn); row.appendChild(del);
+      box.appendChild(row);
+      if(openPerson !== p.id) return;
+      var sub = document.createElement("div"); sub.className = "et-biglist et-small"; sub.style.marginBottom = "8px";
+      var items = loans.filter(function(e){ return e.person === p.id; }).sort(function(x, y){
+        if(x.date !== y.date) return x.date < y.date ? -1 : 1;
+        return x.created - y.created;
+      });
+      if(!items.length){ sub.textContent = "কোনো লেনদেন নেই।"; sub.style.fontSize = "12px"; }
+      var parts = splitLoans();
+      items.forEach(function(e){
+        var item = document.createElement("div"); item.className = "et-item";
+        var body = document.createElement("div"); body.className = "et-body";
+        var c = document.createElement("div"); c.className = "et-cat"; c.textContent = loanLabel(e, parts[e.id]);
+        var meta = document.createElement("div"); meta.className = "et-meta"; meta.textContent = e.date + (e.note ? " • " + e.note : "");
+        body.appendChild(c); body.appendChild(meta);
+        var amt = document.createElement("span"); loanAmt(amt, e);
+        item.appendChild(body); item.appendChild(amt);
+        sub.appendChild(item);
+      });
+      box.appendChild(sub);
+    });
+  }
+  function renderLoan(){
+    var sum = { give: 0, take: 0, pay: 0 }, recv = 0, owe = 0;
+    var parts = splitLoans();
+    loans.forEach(function(e){
+      var p = parts[e.id];
+      sum.pay += p.paid;
+      sum[e.sign > 0 ? "give" : "take"] += p.loan;
+    });
+    people.forEach(function(p){ var b = balanceOf(p.id); if(b > 0) recv += b; else owe -= b; });
+    $("et-ln-give").textContent = money(sum.give);
+    $("et-ln-take").textContent = money(sum.take);
+    $("et-ln-pay").textContent = money(sum.pay);
+    $("et-ln-recv").textContent = money(recv);
+    $("et-ln-owe").textContent = money(owe);
+    var sel = $("et-ln-person"), cur = sel.value;
+    sel.innerHTML = "";
+    var first = document.createElement("option"); first.value = ""; first.textContent = "নাম বাছাই করুন";
+    sel.appendChild(first);
+    people.forEach(function(p){
+      var o = document.createElement("option"); o.value = p.id; o.textContent = p.name;
+      sel.appendChild(o);
+    });
+    sel.value = personName(cur) ? cur : "";
+    renderRemain();
+    renderPeople();
+  }
+  function lmsg(t){ $("et-ln-msg").textContent = t; }
+  function findByName(name){
+    var k = name.toLowerCase();
+    return people.filter(function(p){ return p.name.toLowerCase() === k; })[0];
+  }
+  function addPerson(){
+    var name = $("et-ln-newname").value.trim().replace(/\s+/g, " ");
+    if(!name){ lmsg("নাম লিখুন।"); return; }
+    if(findByName(name)){ lmsg("এই নাম আগে থেকেই আছে।"); return; }
+    var p = { id: uid(), name: name };
+    people.push(p); saveLoan();
+    $("et-ln-newname").value = "";
+    renderLoan();
+    $("et-ln-person").value = p.id;
+    renderRemain();
+    $("et-ln-namebox").hidden = true;
+    lmsg("নাম যোগ হয়েছে।");
+  }
+  function addLoan(){
+    var id = $("et-ln-person").value;
+    if(!id){ lmsg("আগে একটি নাম বাছাই করুন।"); return; }
+    var amount = Math.round(parseFloat($("et-ln-amount").value) * 100) / 100;
+    if(isNaN(amount) || amount <= 0){ lmsg("সঠিক পরিমাণ লিখুন।"); $("et-ln-amount").focus(); return; }
+    var sign = ltype === "give" ? 1 : -1;
+    loans.push({ id: uid(), person: id, type: ltype, sign: sign, amount: amount, date: $("et-ln-date").value || todayStr(), note: $("et-ln-note").value.trim(), created: Date.now() });
+    saveLoan();
+    $("et-ln-amount").value = "";
+    $("et-ln-note").value = "";
+    cardFilter = "";
+    renderLoan();
+    renderRecent();
+    var added = loans[loans.length - 1];
+    lmsg("যোগ হয়েছে: " + loanLabel(added, splitLoans()[added.id]));
+  }
+  document.querySelectorAll(".et-ltype").forEach(function(b){
+    b.addEventListener("click", function(){
+      ltype = b.getAttribute("data-ltype");
+      document.querySelectorAll(".et-ltype").forEach(function(x){ x.classList.toggle("et-on", x === b); });
+    });
+  });
+  $("et-ln-namebtn").addEventListener("click", function(){
+    var box = $("et-ln-namebox");
+    box.hidden = !box.hidden;
+    if(!box.hidden) $("et-ln-newname").focus();
+  });
+  $("et-ln-addname").addEventListener("click", addPerson);
+  $("et-ln-newname").addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); addPerson(); } });
+  $("et-ln-add").addEventListener("click", addLoan);
+  $("et-ln-person").addEventListener("change", function(){ lmsg(""); cardFilter = ""; renderRemain(); });
+  $("et-ln-remain").addEventListener("click", function(e){
+    var b = e.target.closest("button.et-pstat");
+    if(!b) return;
+    var f = b.getAttribute("data-f");
+    cardFilter = cardFilter === f ? "" : f;
+    renderRemain();
+  });
+  $("et-ln-listbtn").addEventListener("click", function(){ $("et-ln-panel").hidden = !$("et-ln-panel").hidden; });
+  $("et-ln-panel").addEventListener("click", function(e){
+    var btn = e.target.closest("button");
+    if(!btn) return;
+    var open = btn.getAttribute("data-open"), del = btn.getAttribute("data-del");
+    if(open){ openPerson = openPerson === open ? null : open; renderPeople(); return; }
+    var count = loans.filter(function(x){ return x.person === del; }).length;
+    var b = balanceOf(del);
+    askDelete(
+      "\"" + personName(del) + "\" নামটি" + (count ? " ও তার " + bnNum(count) + "টি লেনদেন" : "") + " মুছবেন?" + (b ? " (" + balText(b) + ")" : ""),
+      "মুছুন", "না",
+      function(){
+        people = people.filter(function(x){ return x.id !== del; });
+        loans = loans.filter(function(x){ return x.person !== del; });
+        saveLoan(); renderLoan(); renderRecent();
+      }
+    );
+  });
+  function validPerson(p){ return p && typeof p.id === "string" && typeof p.name === "string" && p.name.trim() !== ""; }
+  function validLoan(e){
+    return e && typeof e.id === "string" && typeof e.person === "string" && LNAME.hasOwnProperty(e.type) && (e.sign === 1 || e.sign === -1) && typeof e.amount === "number" && e.amount > 0 && typeof e.date === "string";
+  }
   /* ---------- Backup / Upload ---------- */
   function bkMsg(t){ $("et-bk-msg").textContent = t; }
   function doBackup(){
-    var data = { app: "joyarif-hisab", version: 1, exported: new Date().toISOString(), start: START, entries: entries, usd: usd };
+    var data = { app: "joyarif-hisab", version: 1, exported: new Date().toISOString(), start: START, entries: entries, usd: usd, people: people, loans: loans };
     var blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
     var a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
@@ -780,18 +1265,28 @@
       usd.forEach(function(e){ haveU[e.id] = 1; });
       var newM = d.entries.filter(function(e){ return validMain(e) && !haveM[e.id]; });
       var newU = d.usd.filter(function(e){ return validUsd(e) && !haveU[e.id]; });
-      var n = newM.length + newU.length;
+      /* একই নাম থাকলে পুরোনো নামের সাথে মিলিয়ে নেওয়া হয় */
+      var idMap = {}, newP = [];
+      (Array.isArray(d.people) ? d.people : []).filter(validPerson).forEach(function(p){
+        var same = people.filter(function(x){ return x.id === p.id; })[0] || findByName(p.name);
+        if(same){ idMap[p.id] = same.id; } else { idMap[p.id] = p.id; newP.push(p); }
+      });
+      var haveL = {};
+      loans.forEach(function(e){ haveL[e.id] = 1; });
+      var newL = (Array.isArray(d.loans) ? d.loans : []).filter(function(e){ return validLoan(e) && !haveL[e.id] && idMap[e.person]; });
+      var n = newM.length + newU.length + newP.length + newL.length;
       if(!n){ bkMsg("নতুন কোনো তথ্য নেই, সব আগে থেকেই আছে।"); return; }
       askDelete(n + "টি নতুন এন্ট্রি যোগ হবে। চালিয়ে যাবেন?", "যোগ করুন", "না", function(){
         entries = entries.concat(newM);
         usd = usd.concat(newU);
-        save(); saveUsd();
+        people = people.concat(newP);
+        loans = loans.concat(newL.map(function(e){ e.person = idMap[e.person]; return e; }));
+        save(); saveUsd(); saveLoan();
         if(typeof d.start === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d.start) && d.start < START){
           try{ localStorage.setItem(START_KEY, d.start); }catch(e){}
         }
         START = initStart();
-        ["et-date", "et-from", "et-to"].forEach(function(id){ $(id).min = START; });
-        $("et-from").value = START;
+        $("et-date").min = START;
         render();
         bkMsg(n + "টি এন্ট্রি ফিরিয়ে আনা হয়েছে।");
       });
@@ -835,21 +1330,23 @@
   /* ---------- start ---------- */
   entries = load();
   usd = loadUsd();
+  people = loadArr(PEOPLE_KEY);
+  loans = loadArr(LOAN_KEY);
+  $("et-ln-date").value = todayStr();
   $("et-usd-date").value = todayStr();
   START = initStart();
   var monthFirst = todayStr().slice(0, 8) + "01";
   $("et-date").value = todayStr();
-  $("et-from").value = START;
-  $("et-from").disabled = true;
-  $("et-to").value = todayStr();
-  ["et-date", "et-from", "et-to"].forEach(function(id){ $(id).min = START; });
+  $("et-date").min = START;
   buildBreakdownSelects();
   initFolds();
+  setFold($("et-dbtn").closest(".et-card"), true);
   setType("in");
   setAdmin(false);
   applyLock();
   render();
   setInterval(renderRecent, 60000);
+  if(document.fonts) document.fonts.ready.then(function(){ fitSel($("et-in-sel")); fitSel($("et-out-sel")); });
 })();
 </script>
 <script>

@@ -1,0 +1,69 @@
+plugins { id "com.android.application" }
+
+def buildNumber = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInteger()
+def keystorePath = System.getenv("KEYSTORE_FILE")
+
+// The web app is copied from the repository root at build time, so it is never duplicated or edited.
+def webAssets = layout.buildDirectory.dir("generated/web-assets")
+def iconRes = layout.buildDirectory.dir("generated/icon-res")
+
+tasks.register("copyWebApp", Copy) {
+    from(["index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"]
+            .collect { rootProject.file("../" + it) })
+    into webAssets.map { it.dir("www") }
+}
+tasks.register("copyIcon", Copy) {
+    from(rootProject.file("../icon-512.png")) { rename { "app_icon.png" } }
+    into iconRes.map { it.dir("drawable-nodpi") }
+}
+
+android {
+    namespace "com.ariful.ledgerarif"
+    compileSdk 36
+
+    defaultConfig {
+        applicationId "com.ariful.ledgerarif"   // never change: updates and saved data depend on it
+        minSdk 24
+        targetSdk 36
+        versionCode buildNumber
+        versionName "1.0.${buildNumber}"
+    }
+
+    sourceSets {
+        main {
+            assets.srcDirs = ["src/main/assets", webAssets.get().asFile]
+            res.srcDirs = ["src/main/res", iconRes.get().asFile]
+        }
+    }
+
+    signingConfigs {
+        if (keystorePath) {
+            release {
+                storeFile file(keystorePath)
+                storePassword System.getenv("KEYSTORE_PASSWORD")
+                keyAlias System.getenv("KEY_ALIAS")
+                keyPassword System.getenv("KEY_PASSWORD")
+            }
+        }
+    }
+
+    buildTypes {
+        debug {
+            // A separate test app, so a throwaway key can never collide with the real install.
+            applicationIdSuffix ".test"
+            resValue "string", "app_name", "Ledger AriF Test"
+        }
+        release {
+            resValue "string", "app_name", "Ledger AriF"
+            minifyEnabled false
+            if (keystorePath) { signingConfig signingConfigs.release }
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+preBuild.dependsOn "copyWebApp", "copyIcon"

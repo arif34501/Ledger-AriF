@@ -183,6 +183,7 @@
   .et-wrap .et-dhead{flex-wrap:nowrap}
   .et-wrap .et-dhead .et-h.et-big{flex:1 1 auto}
   .et-wrap .et-dbtn{flex:0 0 auto;background:#060b16;border:1.5px solid #1e3a5f;color:#fff;font-size:15px;font-weight:700;padding:7px 14px;border-radius:10px}
+  .et-wrap .et-dcol{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
   .et-wrap .et-dbtn.open{border-color:#d4af37;color:#facc15}
   .et-wrap .et-dpanel{margin-bottom:12px;padding:8px 10px;border:1px solid #1e3a5f;border-radius:12px;background:#060b16}
   .et-wrap .et-dpanel[hidden],.et-wrap .et-selchip[hidden]{display:none}
@@ -296,7 +297,10 @@
   <div class="et-card et-admin-only">
     <div class="et-bkhead et-dhead">
       <h2 class="et-h et-big">হিসাব</h2>
-      <button type="button" class="et-dbtn" id="et-dbtn">তারিখ</button>
+      <div class="et-dcol">
+        <select id="et-month" class="et-flt" aria-label="মাসভিত্তিক filter"><option value="">মাসভিত্তিক</option></select>
+        <button type="button" class="et-dbtn" id="et-dbtn">তারিখ</button>
+      </div>
     </div>
     <div class="et-dpanel" id="et-dpanel" hidden>
       <div class="et-dtop"><span>যেসব তারিখে লেনদেন যোগ হয়েছে</span><button type="button" class="et-sortbtn" id="et-dsort" aria-label="A-Z ক্রম পরিবর্তন"></button></div>
@@ -480,6 +484,9 @@
   var START_KEY = "et-start-v1";
   var type = "in";
   var selDate = null, dlOpen = false, dlAsc = false;   /* হিসাব কার্ডের তারিখ বাছাই */
+  var selMonth = "";   /* "" = সব হিসাব, নাহলে "2027-01" */
+  var FIRST_YEAR = 2027;
+  var MON_EN = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   var MONTHS = ["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
   var DAYN = ["রবিবার","সোমবার","মঙ্গলবার","বুধবার","বৃহস্পতিবার","শুক্রবার","শনিবার"];
   var ADMIN_CODE = "260304"; /* \u09aa\u09be\u09b8\u0995\u09cb\u09a1 \u09ac\u09a6\u09b2\u09be\u09a4\u09c7 \u098f\u0987 \u09b2\u09be\u0987\u09a8\u099f\u09bf \u09ac\u09a6\u09b2\u09be\u09a8 */
@@ -550,9 +557,23 @@
   function msg(text){ $("et-msg").textContent = text; }
   var TRASH = '<svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>';
   var HALF_DAY = 12 * 60 * 60 * 1000;
+  function inMonth(e){ return !selMonth || String(e.date).slice(0, 7) === selMonth; }
+  /* Jan - 2027 থেকে চলতি মাস পর্যন্ত; নতুন মাস শুরু হলে নিজে থেকে যোগ হয় */
+  function fillMonths(){
+    var sel = $("et-month"), now = new Date();
+    var count = Math.max(1, (now.getFullYear() - FIRST_YEAR) * 12 + now.getMonth() + 1);
+    for(var i = sel.options.length - 1; i < count; i++){
+      var y = FIRST_YEAR + Math.floor(i / 12), m = i % 12;
+      var o = document.createElement("option");
+      o.value = y + "-" + String(m + 1).padStart(2, "0");
+      o.textContent = MON_EN[m] + " - " + y;
+      sel.appendChild(o);
+    }
+    sel.value = selMonth;
+  }
   function rangeEntries(){
-    if(selDate && !entries.some(function(e){ return e.date === selDate; })) selDate = null;
-    return entries.filter(function(e){ return !selDate || e.date === selDate; })
+    if(selDate && !entries.some(function(e){ return e.date === selDate && inMonth(e); })) selDate = null;
+    return entries.filter(function(e){ return inMonth(e) && (!selDate || e.date === selDate); })
       .sort(function(x, y){
         if(x.date !== y.date) return x.date < y.date ? 1 : -1;
         return y.created - x.created;
@@ -668,6 +689,7 @@
     $("et-recent-empty").style.display = items.length ? "none" : "block";
   }
   function render(){
+    fillMonths();
     var list = rangeEntries();
     var totalIn = 0, totalOut = 0;
     var byIn = {}, byOut = {};
@@ -739,11 +761,11 @@
     var box = $("et-dlist"), prev = box.scrollTop;
     box.innerHTML = "";
     var map = {};
-    entries.forEach(function(e){ (map[e.date] = map[e.date] || []).push(e); });
+    entries.filter(inMonth).forEach(function(e){ (map[e.date] = map[e.date] || []).push(e); });
     var days = Object.keys(map).sort();
     if(!dlAsc) days.reverse();
     if(!days.length){
-      var em = document.createElement("p"); em.className = "et-empty"; em.textContent = "এখনো কোনো তারিখে লেনদেন যোগ হয়নি।";
+      var em = document.createElement("p"); em.className = "et-empty"; em.textContent = selMonth ? "এই মাসে কোনো লেনদেন নেই।" : "এখনো কোনো তারিখে লেনদেন যোগ হয়নি।";
       box.appendChild(em); return;
     }
     days.forEach(function(d, n){
@@ -796,6 +818,11 @@
   $("et-selchip").addEventListener("click", function(e){
     if(e.target && e.target.id === "et-selclear"){ selDate = null; render(); }
   });
+  $("et-month").addEventListener("change", function(){
+    selMonth = this.value; selDate = null;
+    setFold($("et-dbtn").closest(".et-card"), true);
+    render();
+  });
   /* ---------- actions ---------- */
   function addEntry(){
     var amount = parseFloat($("et-amount").value);
@@ -834,7 +861,7 @@
     document.querySelectorAll(".et-card").forEach(function(card){ setFold(card, false); });
     setFold($("et-dbtn").closest(".et-card"), true);   /* হিসাব কার্ডের তথ্য সবসময় খোলা, শুধু তারিখ তালিকা লুকানো */
     setTx(true);
-    selDate = null; dlOpen = false;
+    selDate = null; dlOpen = false; selMonth = "";
     $("et-ds-panel").hidden = true;
     $("et-ln-panel").hidden = true;
     $("et-ln-namebox").hidden = true;
@@ -1346,6 +1373,7 @@
   applyLock();
   render();
   setInterval(renderRecent, 60000);
+  setInterval(fillMonths, 60000);
   if(document.fonts) document.fonts.ready.then(function(){ fitSel($("et-in-sel")); fitSel($("et-out-sel")); });
 })();
 </script>

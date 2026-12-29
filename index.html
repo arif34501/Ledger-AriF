@@ -256,6 +256,23 @@
   .et-wrap .et-person .et-trash{flex:0 0 22px;width:22px;height:22px;border-radius:6px;border-width:1px;margin-left:auto}
   .et-wrap .et-person .et-trash svg{width:12px;height:12px}
 
+  /* মাসভিত্তিক ড্রপডাউন ও কালো প্রিমিয়াম কার্ড */
+  .et-wrap .et-mrow{display:flex;justify-content:flex-end;margin-bottom:10px}
+  .et-wrap .et-mrow select.et-msel,.et-wrap .et-dcol select.et-msel{width:auto;font-size:14px;font-weight:800;padding:7px 10px;border-radius:10px;background:#000;color:#facc15;border:1px solid #3b82f6}
+  .et-wrap .et-hide{display:none !important}
+  .et-wrap .et-mcard{margin-bottom:12px;padding:14px 10px;border-radius:18px;background:linear-gradient(160deg,#151515,#000 55%);border:1.5px solid #d4af37;box-shadow:0 14px 30px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.08)}
+  .et-wrap .et-mcard[hidden]{display:none}
+  .et-wrap .et-mtitle{text-align:center;font-size:18px;font-weight:900;color:#ffd866;margin-bottom:10px;letter-spacing:.5px}
+  .et-wrap .et-mstats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:10px}
+  .et-wrap .et-mstat{text-align:center;padding:8px 2px;border-radius:12px;background:#0d0d0d;border:1px solid rgba(212,175,55,.35);font-size:12px;font-weight:700;color:#c9c2ab}
+  .et-wrap .et-mstat b{display:block;font-size:15px;margin-top:3px;word-break:break-all}
+  .et-wrap .et-mscroll{max-height:360px;overflow-y:auto}
+  .et-wrap .et-mtable{width:100%;border-collapse:collapse;font-size:12px}
+  .et-wrap .et-mtable th{color:#ffd866;text-align:left;padding:6px 4px;border-bottom:1.5px solid #d4af37}
+  .et-wrap .et-mtable td{padding:7px 4px;border-bottom:1px solid #262626;vertical-align:top;word-break:break-word;color:#f1f5f9}
+  .et-wrap .et-mtable td:first-child{color:#c9c2ab;width:31%}
+  .et-wrap .et-mtable th:last-child,.et-wrap .et-mtable td:last-child{text-align:right;white-space:nowrap;font-weight:800}
+
   @media (max-width:360px){
     .et-wrap .et-sum{grid-template-columns:1fr}
     .et-wrap .et-two{grid-template-columns:1fr}
@@ -298,7 +315,7 @@
     <div class="et-bkhead et-dhead">
       <h2 class="et-h et-big">হিসাব</h2>
       <div class="et-dcol">
-        <select id="et-month" class="et-flt" aria-label="মাসভিত্তিক filter"><option value="">মাসভিত্তিক</option></select>
+        <select id="et-month" class="et-msel" aria-label="হিসাব মাসভিত্তিক"><option value="">মাসভিত্তিক</option></select>
         <button type="button" class="et-dbtn" id="et-dbtn">তারিখ</button>
       </div>
     </div>
@@ -307,7 +324,8 @@
       <div class="et-dlist" id="et-dlist"></div>
     </div>
     <div class="et-selchip" id="et-selchip" hidden></div>
-    <div class="et-sum">
+    <div class="et-mcard" id="et-mcard" hidden></div>
+    <div class="et-sum" id="et-mainsum">
       <div class="et-box"><small>&#2478;&#2507;&#2463; &#2438;&#2479;&#2492;</small><strong class="et-inc" id="et-sum-in">&#2547;0</strong></div>
       <div class="et-box"><small>&#2478;&#2507;&#2463; &#2476;&#2509;&#2479;&#2479;&#2492;</small><strong class="et-exp" id="et-sum-out">&#2547;0</strong></div>
       <div class="et-box"><small>&#2437;&#2476;&#2486;&#2495;&#2487;&#2509;&#2463; &#2463;&#2494;&#2453;&#2494;</small><strong class="et-bal" id="et-sum-bal">&#2547;0</strong></div>
@@ -343,6 +361,8 @@
   </div>
   <div class="et-card et-admin-only et-fold" id="et-usd-card">
     <h2 class="et-h et-mini et-crypto">Crypto Currency</h2>
+    <div class="et-mrow"><select id="et-usd-month" class="et-msel" aria-label="Crypto মাসভিত্তিক"><option value="">মাসভিত্তিক</option></select></div>
+    <div class="et-mcard" id="et-usd-mcard" hidden></div>
     <div class="et-types">
       <button type="button" class="et-utype on-dep et-on" data-utype="dep">Deposit</button>
       <button type="button" class="et-utype on-wd" data-utype="wd">Withdraw</button>
@@ -363,12 +383,12 @@
     </div>
     <button type="button" class="et-add" id="et-usd-add">Add</button>
     <p class="et-msg" id="et-usd-msg"></p>
-    <div class="et-sum et-admin-only" style="margin-top:12px">
+    <div class="et-sum et-admin-only" id="et-usd-sum" style="margin-top:12px">
       <div class="et-box"><small>Total Deposit</small><strong class="et-exp" id="et-usd-dep">&#36;0</strong></div>
       <div class="et-box"><small>Total Withdraw</small><strong class="et-inc" id="et-usd-wd">&#36;0</strong></div>
       <div class="et-box"><small id="et-usd-res-l">Profit / Loss</small><strong class="et-bal" id="et-usd-res">&#36;0</strong></div>
     </div>
-    <div class="et-txid et-admin-only" style="margin-top:14px">
+    <div class="et-txid et-admin-only" id="et-usd-txid" style="margin-top:14px">
       <div class="et-bkhead">
         <h2 class="et-h et-mini et-sub et-txid-h" id="et-txid-h">TXID</h2>
         <select id="et-txid-sel" class="et-flt" aria-label="TXID filter">
@@ -387,12 +407,14 @@
   </div>
   <div class="et-card et-admin-only et-fold" id="et-loan-card">
     <h2 class="et-h et-mini et-crypto">Financial Transactions</h2>
-    <div class="et-sum et-lsum" style="margin-bottom:8px">
+    <div class="et-mrow"><select id="et-ln-month" class="et-msel" aria-label="Financial Transactions মাসভিত্তিক"><option value="">মাসভিত্তিক</option></select></div>
+    <div class="et-mcard" id="et-ln-mcard" hidden></div>
+    <div class="et-sum et-lsum" id="et-ln-sum1" style="margin-bottom:8px">
       <div class="et-box"><small>ঋণ প্রদান</small><strong class="et-exp" id="et-ln-give">&#2547;0</strong></div>
       <div class="et-box"><small>ঋণ গ্রহণ</small><strong class="et-inc" id="et-ln-take">&#2547;0</strong></div>
       <div class="et-box"><small>পরিশোধ</small><strong class="et-bal" id="et-ln-pay">&#2547;0</strong></div>
     </div>
-    <div class="et-two et-row">
+    <div class="et-two et-row" id="et-ln-sum2">
       <div class="et-box"><small>মোট পাওনা অর্থ</small><strong class="et-inc" id="et-ln-recv">&#2547;0</strong></div>
       <div class="et-box"><small>মোট বকেয়া</small><strong class="et-exp" id="et-ln-owe">&#2547;0</strong></div>
     </div>
@@ -484,7 +506,7 @@
   var START_KEY = "et-start-v1";
   var type = "in";
   var selDate = null, dlOpen = false, dlAsc = false;   /* হিসাব কার্ডের তারিখ বাছাই */
-  var selMonth = "";   /* "" = সব হিসাব, নাহলে "2027-01" */
+  var selMonth = "", usdMonth = "", loanMonth = "";   /* "" = সব হিসাব, নাহলে "2027-01" */
   var FIRST_YEAR = 2027;
   var MON_EN = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   var MONTHS = ["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
@@ -558,18 +580,52 @@
   var TRASH = '<svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>';
   var HALF_DAY = 12 * 60 * 60 * 1000;
   function inMonth(e){ return !selMonth || String(e.date).slice(0, 7) === selMonth; }
-  /* Jan - 2027 থেকে চলতি মাস পর্যন্ত; নতুন মাস শুরু হলে নিজে থেকে যোগ হয় */
+  function monthLabel(v){ return MON_EN[+v.slice(5) - 1] + " - " + v.slice(0, 4); }
+  /* Jan - 2027 থেকে চলতি মাস পর্যন্ত; নতুন মাস শুরু হলে সাল সহ নিজে থেকে যোগ হয় */
   function fillMonths(){
-    var sel = $("et-month"), now = new Date();
+    var now = new Date();
     var count = Math.max(1, (now.getFullYear() - FIRST_YEAR) * 12 + now.getMonth() + 1);
-    for(var i = sel.options.length - 1; i < count; i++){
-      var y = FIRST_YEAR + Math.floor(i / 12), m = i % 12;
-      var o = document.createElement("option");
-      o.value = y + "-" + String(m + 1).padStart(2, "0");
-      o.textContent = MON_EN[m] + " - " + y;
-      sel.appendChild(o);
-    }
-    sel.value = selMonth;
+    [["et-month", selMonth], ["et-usd-month", usdMonth], ["et-ln-month", loanMonth]].forEach(function(p){
+      var sel = $(p[0]);
+      for(var i = sel.options.length - 1; i < count; i++){
+        var v = (FIRST_YEAR + Math.floor(i / 12)) + "-" + String(i % 12 + 1).padStart(2, "0");
+        var o = document.createElement("option");
+        o.value = v; o.textContent = monthLabel(v);
+        sel.appendChild(o);
+      }
+      sel.value = p[1];
+    });
+  }
+  /* কালো প্রিমিয়াম কার্ড : মোট হিসাব + তারিখসহ টেবিল */
+  function monthCard(id, month, stats, rows){
+    var card = $(id);
+    card.hidden = !month;
+    card.innerHTML = "";
+    if(!month) return;
+    card.appendChild(el("div", "et-mtitle", monthLabel(month)));
+    var grid = el("div", "et-mstats");
+    stats.forEach(function(s){
+      var box = el("div", "et-mstat", s[0]), b = el("b", "", s[1]);
+      b.style.color = s[2];
+      box.appendChild(b); grid.appendChild(box);
+    });
+    card.appendChild(grid);
+    if(!rows.length){ card.appendChild(el("p", "et-empty", "এই মাসে কোনো লেনদেন নেই।")); return; }
+    var table = el("table", "et-mtable"), head = el("tr");
+    ["তারিখ", "বিবরণ", "পরিমাণ"].forEach(function(t){ head.appendChild(el("th", "", t)); });
+    table.appendChild(head);
+    rows.slice().sort(function(x, y){
+      if(x.date !== y.date) return x.date < y.date ? -1 : 1;
+      return (x.created || 0) - (y.created || 0);
+    }).forEach(function(r){
+      var tr = el("tr");
+      tr.appendChild(el("td", "", prettyD(r.date)));
+      tr.appendChild(el("td", "", r.text + (r.note ? " \u2022 " + r.note : "")));
+      var amt = el("td", "", r.amount); amt.style.color = r.color;
+      tr.appendChild(amt); table.appendChild(tr);
+    });
+    var wrap = el("div", "et-mscroll");
+    wrap.appendChild(table); card.appendChild(wrap);
   }
   function rangeEntries(){
     if(selDate && !entries.some(function(e){ return e.date === selDate && inMonth(e); })) selDate = null;
@@ -707,6 +763,14 @@
     $("et-sum-bal").textContent = money(totalIn - totalOut);
     $("et-sum-bal").style.color = (totalIn - totalOut) < 0 ? "#fb7185" : "#60a5fa";
     renderDates();
+    $("et-mainsum").classList.toggle("et-hide", !!selMonth);
+    monthCard("et-mcard", selMonth, [
+      ["মোট আয়", money(totalIn), "#4ade80"],
+      ["মোট ব্যয়", money(totalOut), "#fb7185"],
+      ["অবশিষ্ট টাকা", money(totalIn - totalOut), totalIn < totalOut ? "#fb7185" : "#60a5fa"]
+    ], list.map(function(e){
+      return { date: e.date, created: e.created, text: e.cat, note: e.note, amount: (e.type === "in" ? "+" : "\u2212") + money(e.amount), color: e.type === "in" ? "#4ade80" : "#fb7185" };
+    }));
     var tx = $("et-tx-total");
     setAmt(tx, money(totalIn - totalOut));
     tx.style.color = (totalIn - totalOut) < 0 ? "#fb7185" : "#60a5fa";
@@ -823,6 +887,8 @@
     setFold($("et-dbtn").closest(".et-card"), true);
     render();
   });
+  $("et-usd-month").addEventListener("change", function(){ usdMonth = this.value; renderUsd(); });
+  $("et-ln-month").addEventListener("change", function(){ loanMonth = this.value; renderLoan(); });
   /* ---------- actions ---------- */
   function addEntry(){
     var amount = parseFloat($("et-amount").value);
@@ -861,7 +927,7 @@
     document.querySelectorAll(".et-card").forEach(function(card){ setFold(card, false); });
     setFold($("et-dbtn").closest(".et-card"), true);   /* হিসাব কার্ডের তথ্য সবসময় খোলা, শুধু তারিখ তালিকা লুকানো */
     setTx(true);
-    selDate = null; dlOpen = false; selMonth = "";
+    selDate = null; dlOpen = false; selMonth = ""; usdMonth = ""; loanMonth = "";
     $("et-ds-panel").hidden = true;
     $("et-ln-panel").hidden = true;
     $("et-ln-namebox").hidden = true;
@@ -937,6 +1003,19 @@
     usd.forEach(function(e){ if(e.type === "dep") dep += e.amount; else wd += e.amount; });
     var net = Math.round((wd - dep) * 100) / 100;
     var col = net > 0 ? "#4ade80" : (net < 0 ? "#fb7185" : "#60a5fa");
+    var mRows = usd.filter(function(e){ return usdMonth && String(e.date).slice(0, 7) === usdMonth; });
+    var mDep = 0, mWd = 0;
+    mRows.forEach(function(e){ if(e.type === "dep") mDep += e.amount; else mWd += e.amount; });
+    var mNet = Math.round((mWd - mDep) * 100) / 100;
+    $("et-usd-sum").classList.toggle("et-hide", !!usdMonth);
+    $("et-usd-txid").classList.toggle("et-hide", !!usdMonth);
+    monthCard("et-usd-mcard", usdMonth, [
+      ["Total Deposit", usdFmt(mDep), "#fb7185"],
+      ["Total Withdraw", usdFmt(mWd), "#4ade80"],
+      [mNet > 0 ? "Profit" : (mNet < 0 ? "Loss" : "Profit / Loss"), usdFmt(Math.abs(mNet)), mNet > 0 ? "#4ade80" : (mNet < 0 ? "#fb7185" : "#60a5fa")]
+    ], mRows.map(function(e){
+      return { date: e.date, created: e.created, text: e.type === "dep" ? "Deposit" : "Withdraw", note: e.note, amount: (e.type === "dep" ? "\u2212" : "+") + usdFmt(e.amount), color: e.type === "dep" ? "#fb7185" : "#4ade80" };
+    }));
     $("et-usd-dep").textContent = usdFmt(dep);
     $("et-usd-wd").textContent = usdFmt(wd);
     var res = $("et-usd-res");
@@ -1167,6 +1246,22 @@
       sum[e.sign > 0 ? "give" : "take"] += p.loan;
     });
     people.forEach(function(p){ var b = balanceOf(p.id); if(b > 0) recv += b; else owe -= b; });
+    var mRows = loans.filter(function(e){ return loanMonth && String(e.date).slice(0, 7) === loanMonth; });
+    var mSum = { give: 0, take: 0, pay: 0 };
+    mRows.forEach(function(e){
+      var p = parts[e.id];
+      mSum.pay += p.paid;
+      mSum[e.sign > 0 ? "give" : "take"] += p.loan;
+    });
+    $("et-ln-sum1").classList.toggle("et-hide", !!loanMonth);
+    $("et-ln-sum2").classList.toggle("et-hide", !!loanMonth);
+    monthCard("et-ln-mcard", loanMonth, [
+      [LNAME.give, money(mSum.give), "#fb7185"],
+      [LNAME.take, money(mSum.take), "#4ade80"],
+      [LNAME.pay, money(mSum.pay), "#60a5fa"]
+    ], mRows.map(function(e){
+      return { date: e.date, created: e.created, text: personName(e.person) + " \u2022 " + loanLabel(e, parts[e.id]), note: e.note, amount: (e.sign > 0 ? "\u2212" : "+") + money(e.amount), color: e.sign > 0 ? "#fb7185" : "#4ade80" };
+    }));
     $("et-ln-give").textContent = money(sum.give);
     $("et-ln-take").textContent = money(sum.take);
     $("et-ln-pay").textContent = money(sum.pay);
